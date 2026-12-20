@@ -1,0 +1,35 @@
+{
+  "study_id": "PVFT-GUTENBERG-V4-FUSED-B1-KNEE-01",
+  "version": "1.0",
+  "frozen_utc": "2026-12-20T20:08:00Z",
+  "certifies_zero_unknowns": false,
+  "objective": "Close BOTH remaining Gutenberg V3 honest FLOPs (V3_K1 nor=3.53%/bpt=5.74 & V3_K2 eager Python B=1 ms/B) while preserving V3_K3 (FineWeb + OOD BPB win over Flat 50K) and V3_K4 (INT4 KV drop <= 0.006 bpb) on matched 1-epoch 240 MB UTF-8 FineWeb-Edu 124M modded-nanogpt speedrun.",
+  "design": {
+    "k1_tokenizer_fix": {
+      "n_p1": 30,
+      "lead_open_puncts": ["", "(", "\"", "'", "-"],
+      "n_p2": 24,
+      "n_p3": 16,
+      "p3_delims": ["", ",", ".", "\n", ":", ";", ")", "\"", "'", "-", "?", "!", "/", "]", "}", "%"],
+      "or_root_knee_sweep": [4096, 8192, 12288, 16384],
+      "arm1_vocab_p0": 50257,
+      "arm1_n_or_roots": 12288,
+      "arm2_vocab_p0": 16384,
+      "arm2_n_or_roots": 4096,
+      "canonical_bijection": "H(Z|X)=0 verified (bijection_mismatches==0 and gauge_collisions==0)"
+    },
+    "k2_cudagraph_kv_b1_decode": {
+      "prefill_ctx": 256,
+      "decode_steps": 500,
+      "method": "Matched static KV-cache torch.cuda.CUDAGraph capture for Flat50K, GUT-V4-50K, and GUT-V4-16K; branchless pre-baked embedding + single-GEMM fused (p1,p2,p3) micro-head (128->70) inside same CUDA Graph; verified exact argmax equivalence against eager cached decode."
+    },
+    "training_budget": "240,000,000 UTF-8 bytes FineWeb-Edu (1 epoch, seq_len=512, batch_size=32, Muon+AdamW byte-keyed cosine LR, real pynvml GPU Joules)",
+    "seed": 20261220
+  },
+  "gates": {
+    "V4_K1_bijection_nor_under_1p5pct_and_btok_ge_98pct_flat": "bijection_mismatches == 0 AND gauge_collisions == 0 AND fineweb_nor_pct <= 1.5 AND fineweb_bpt >= 0.98 * flat_fineweb_bpt (for GUT-V4-50K)",
+    "V4_K2_cudagraph_kv_b1_beats_or_matches_flat_ms_per_byte": "min(gut50k_cg_ms_per_byte, gut16k_cg_ms_per_byte) <= 1.02 * flat50k_cg_ms_per_byte AND verified eager-vs-graph argmax match == 1.0",
+    "V4_K3_beats_flat_fineweb_and_ood_bpb": "(gut50k beats flat on BOTH FineWeb & OOD BPB) OR (gut16k beats flat on BOTH FineWeb & OOD BPB)",
+    "V4_K4_dense_int4_kv_robust": "gut50k_int4_drop_bpb <= 0.006 AND gut16k_int4_drop_bpb <= 0.006"
+  }
+}

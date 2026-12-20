@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quotient-manifold-bridges"
+version = "0.1.0"
+description = "Prose-stripped mathematical sub-thesis: Finite-Precision Quotient Mechanics on Representation Manifolds, five coupled classical conservation inequalities, live-silicon falsification vaults, and explicit counterexample targets."
+readme = "README.md"
+license = {text = "Apache-2.0 WITH Axiom-0 NO CLAUDE / NO ANTHROPIC exclusion"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+quotient-manifold-bridges = "quotient_manifold_bridges.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["quotient_manifold_bridges*"]

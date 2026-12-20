@@ -1,0 +1,36 @@
+{
+  "study_id": "PVFT-ATLAS-EARS-V3-MIXED-PREC-ZERO-HALLUC-01",
+  "version": "1.0",
+  "frozen_utc": "2026-12-20T20:05:00Z",
+  "certifies_zero_unknowns": false,
+  "objective": "Close Atlas-Ears V2 honest FLOPs (V2_AE1 pure-BF16 abstain_head drift & V2_AE3 seen/small de_de+hi_in splits) by keeping the 45M Conformer trunk in BF16 and ONLY the tiny boundary heads + DSP frontend (<0.5 MB) in FP32, and testing <=20 KB 4-bit r<=2 o_proj Fleas on 3 strictly unseen cached FLEURS languages across 3 scripts/families (el_gr, bn_in, es_419).",
+  "design": {
+    "checkpoint": "results/atlas_ears_v0_atomic_20261218/atlas_ears_v0_nano_best.pt",
+    "trunk_dtype": "bfloat16 (subsampler, in_proj, blocks)",
+    "boundary_fp32_modules": [
+      "frontend",
+      "inter_ctc_head",
+      "inter_ctc_proj",
+      "ipa_ctc_head",
+      "panphon_head",
+      "vocal_physics_head",
+      "abstain_head"
+    ],
+    "baseline_model": "openai/whisper-small.en (fp16, local_files_only=True)",
+    "english_eval": "openslr/librispeech_asr test.clean N=120",
+    "nonspeech_controls": "N=80 deterministic synthetic silence/noise/chord/flute_sweep (seed=20261219)",
+    "unseen_languages": [
+      {"code": "el_gr", "iso": "ell", "parquet": "parquet-data/el_gr/test-00000-of-00001.parquet", "fit": 80, "eval": 120},
+      {"code": "bn_in", "iso": "ben", "parquet": "parquet-data/bn_in/test-00000-of-00001.parquet", "fit": 80, "eval": 120},
+      {"code": "es_419", "iso": "spa", "parquet": "parquet-data/es_419/train-00000-of-00001.parquet", "fit": 80, "eval": 120}
+    ],
+    "flea_ranks": [0, 1, 2],
+    "flea_steps": 120,
+    "seed": 20261220
+  },
+  "gates": {
+    "V3_AE1_mixed_prec_zero_nonspeech_hallucination_vs_whisper": "abstain_acc >= 0.95 (>=76/80) AND nonempty_ctc == 0 AND nonempty_ctc < whisper_halluc",
+    "V3_AE2_mixed_prec_vram_under_40pct_and_speed_ge_5x": "vram_ratio < 0.40 AND speedup_x >= 5.0 AND en_g_articulatory >= 0.90 AND max_en_abstain_drift == 0.0",
+    "V3_AE3_unseen_3lang_20kb_flea_lift_3of3": "Each of el_gr, bn_in, es_419 (strict sentence-ID & text-disjoint fit=80/eval=120) achieves >= +0.10 g_articulatory gain at <=20.0 KB 4-bit (r<=2) with exact 0.0000 English abstain drift"
+  }
+}

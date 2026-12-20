@@ -1,0 +1,56 @@
+{
+  "study_id": "PVFT-FIVE-CLASSICAL-WALLS-KNEE-TRACE-01",
+  "version": "1.0",
+  "frozen_utc": "2026-12-20T20:34:00Z",
+  "certifies_zero_unknowns": false,
+  "objective": "Trace the empirical failure/operating knees across all 5 classical mathematical boundary walls on live silicon (Quincy V100s) so triggers, knobs, and dials are pinned to measured phase transitions rather than assumptions.",
+  "walls": {
+    "W1_collar_nonisometry_knee": {
+      "question": "Can per-subspace local tangent Procrustes collars or 2-layer non-linear bottleneck collars beat the global linear collar ceiling (cos=0.38, r=128 auth=66.7%) at <= 512 KB INT4 between Qwen3.5-4B and Meta Llama-3-3B?",
+      "knobs": [
+        "global_linear_r",
+        "local_tangent_k in {4,8,16,32,64}",
+        "mlp_bottleneck_r in {32,64,128,256}"
+      ],
+      "gate": "Either local-tangent or MLP bottleneck collar <= 512 KB INT4 improves held-out Wikipedia cosine by >= +0.10 over matched-size global linear collar AND reaches >= 11/12 zero-shot author diagonal wins"
+    },
+    "W2_chart_tearing_Nk_knee": {
+      "question": "At what exact local chart sample count N_k and ridge shrinkage lambda do local PCA charts stop tearing/flipping orientation in D=2560-3072?",
+      "knobs": [
+        "N_k in {16,32,64,128,256,512}",
+        "r in {4,8,16,32}",
+        "lam in {1e-4,1e-2,1.0,10.0,100.0}"
+      ],
+      "gate": "Measure exact transition-map orientation flip rate, condition number, and held-out reconstruction MSE across the full grid and identify the exact knee N_k* where flip rate < 5% and held-out MSE beats global mean"
+    },
+    "W3_nogood_5rot_dof_knee": {
+      "question": "At what residual DOF d_res does a <=5-rotation orthogonal nogood probe collapse to a point vs halt cleanly at [00] fuzz floor, and how much does VL+Markov pre-stripping expand solvable ambient DOF?",
+      "knobs": [
+        "d_res in {1,2,3,4,5,6,8,12}",
+        "rotations R in {1,2,3,4,5,6,8,12}",
+        "vl_ngram_stripped_dofs in {0,4,8}"
+      ],
+      "gate": "At R=5, d_res <= 4 achieves >= 95% exact point collapse with 0% false commits; d_res >= 6 hits controlled [00] halt with 0% false commits; VL+Markov pre-stripping shifts the exact solvable ambient knee by +d_stripped"
+    },
+    "W4_rejection_draft_shift_knee": {
+      "question": "What is the exact live token-level von Neumann acceptance rate & wall-clock break-even knee for Qwen3.5-0.8B (+ on-disk n-gram short-circuit) drafting for Qwen3.5-4B across gamma in {1,2,4,6,8,12} and temperature T in {0.0,0.7,1.0} on unseen prose & code?",
+      "knobs": [
+        "gamma in {1,2,4,6,8,12}",
+        "T in {0.0,0.7,1.0}",
+        "drafter in {ngram_only, qwen0p8b_only, ngram_plus_qwen0p8b}"
+      ],
+      "gate": "Measure exact token acceptance alpha, empirical sup(p/q), effective tokens/target-forward, and wall-clock speedup vs naked Qwen3.5-4B; identify exact gamma* knee and whether ngram+0.8B beats 0.8B alone"
+    },
+    "W5_welch_kflea_stacking_cliff": {
+      "question": "When stacking K in {1,2,3,4,6,8,12} trained r=2 INT4 personal Bullion Fleas simultaneously on the EXACT SAME o_proj tangent of frozen Qwen3.5-4B & Meta Llama-3-3B, where is the exact Welch interference cliff vs K=1 binary-gated?",
+      "knobs": [
+        "K in {1,2,3,4,6,8,12}",
+        "composition in {raw_sum, inv_sqrt_K, mean_1_over_K, binary_gated_K1}"
+      ],
+      "gate": "Binary-gated K=1 beats raw_sum and mean_1_over_K at every K >= 2 on held-out author NLL; measure exact K_cliff where raw_sum turns NLL worse than frozen base and verify empirical max coherence >= Welch bound"
+    }
+  },
+  "seed": 20261220,
+  "original_frozen_prereg_sha256": "ce51433eb47904cfa6dc668ce14880b1af100bae3bd2f073e1967035c0767e51",
+  "sanitization_note": "Renamed internal working slug to classical boundary terminology for public release; all gates and knobs identical."
+}

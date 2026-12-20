@@ -1,0 +1,2 @@
+# Zero third-party dependencies for core mathematical verifiers, CLI, and test suite.
+# Requires Python >= 3.10 (standard library only).

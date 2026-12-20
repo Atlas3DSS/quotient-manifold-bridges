@@ -1,0 +1,218 @@
+{
+  "study_id": "PVFT-ATLAS-EARS-V3-MIXED-PREC-ZERO-HALLUC-01",
+  "license": "Apache-2.0 clean-room",
+  "prereg_sha256": "42f2f60fc9489b0f7ebab3b560056e896d70ff303c31c855bf18bd01c0fdee7a",
+  "certifies_zero_unknowns": false,
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "trunk_dtype": "torch.bfloat16",
+  "boundary_dtype": "torch.float32",
+  "atlas_ears_params": 45013857,
+  "atlas_ears_bf16_trunk_params": 44889216,
+  "atlas_ears_fp32_boundary_params": 124641,
+  "whisper_params": 241734144,
+  "atlas_ears_vram_mb": 181.03,
+  "whisper_vram_mb": 559.38,
+  "vram_ratio_ears_over_whisper": 0.3236,
+  "speedup_ears_over_whisper_x": 9.47,
+  "max_en_abstain_drift": 0.0,
+  "english_librispeech_120": {
+    "atlas_ears_v3_mixed": {
+      "n": 120,
+      "g_articulatory": 0.942,
+      "per": 0.1206,
+      "false_abstain_rate": 0.0,
+      "median_ms_per_clip": 18.67,
+      "mean_ms_per_clip": 18.76
+    },
+    "whisper_small_en_fp16": {
+      "n": 120,
+      "wer": 0.033,
+      "g_articulatory_via_lex": 0.9886,
+      "per_via_lex": 0.0148,
+      "median_ms_per_clip": 176.74,
+      "mean_ms_per_clip": 196.83,
+      "samples": [
+        {
+          "ref": "CONCORD RETURNED TO ITS PLACE AMIDST THE TENTS",
+          "whisper_hyp": "Concord returned to its place amidst the tents."
+        },
+        {
+          "ref": "THE ENGLISH FORWARDED TO THE FRENCH BASKETS OF FLOWERS OF WHICH THEY HAD MADE A ",
+          "whisper_hyp": "The English forwarded to the French baskets of flowers of which they had made a "
+        },
+        {
+          "ref": "CONGRATULATIONS WERE POURED IN UPON THE PRINCESS EVERYWHERE DURING HER JOURNEY",
+          "whisper_hyp": "Congratulations were poured in upon the princess everywhere during her journey."
+        }
+      ]
+    }
+  },
+  "multilang_20kb_flea_knees": {
+    "el_gr": [
+      {
+        "rank": 0,
+        "flea_4bit_kb": 0.0,
+        "fit_s": 0.0,
+        "eval": {
+          "n": 120,
+          "g_articulatory": 0.6399,
+          "per": 0.6043,
+          "false_abstain_rate": 0.0,
+          "median_ms_per_clip": 18.07,
+          "mean_ms_per_clip": 17.61,
+          "panphon_phoible_g": 0.6408
+        },
+        "gain_g_over_r0": 0.0,
+        "en_abstain_drift": 0.0
+      },
+      {
+        "rank": 1,
+        "flea_4bit_kb": 13.52,
+        "fit_s": 5.8,
+        "eval": {
+          "n": 120,
+          "g_articulatory": 0.8543,
+          "per": 0.3,
+          "false_abstain_rate": 0.0,
+          "median_ms_per_clip": 15.75,
+          "mean_ms_per_clip": 15.9,
+          "panphon_phoible_g": 0.8497
+        },
+        "gain_g_over_r0": 0.2144,
+        "en_abstain_drift": 0.0
+      },
+      {
+        "rank": 2,
+        "flea_4bit_kb": 18.05,
+        "fit_s": 5.08,
+        "eval": {
+          "n": 120,
+          "g_articulatory": 0.85,
+          "per": 0.2988,
+          "false_abstain_rate": 0.0,
+          "median_ms_per_clip": 15.9,
+          "mean_ms_per_clip": 15.99,
+          "panphon_phoible_g": 0.8465
+        },
+        "gain_g_over_r0": 0.2101,
+        "en_abstain_drift": 0.0
+      }
+    ],
+    "bn_in": [
+      {
+        "rank": 0,
+        "flea_4bit_kb": 0.0,
+        "fit_s": 0.0,
+        "eval": {
+          "n": 120,
+          "g_articulatory": 0.7651,
+          "per": 0.8869,
+          "false_abstain_rate": 0.0,
+          "median_ms_per_clip": 15.29,
+          "mean_ms_per_clip": 16.45,
+          "panphon_phoible_g": 0.7569
+        },
+        "gain_g_over_r0": 0.0,
+        "en_abstain_drift": 0.0
+      },
+      {
+        "rank": 1,
+        "flea_4bit_kb": 13.52,
+        "fit_s": 5.64,
+        "eval": {
+          "n": 120,
+          "g_articulatory": 0.7642,
+          "per": 0.5041,
+          "false_abstain_rate": 0.0,
+          "median_ms_per_clip": 15.73,
+          "mean_ms_per_clip": 15.96,
+          "panphon_phoible_g": 0.7585
+        },
+        "gain_g_over_r0": -0.0009,
+        "en_abstain_drift": 0.0
+      },
+      {
+        "rank": 2,
+        "flea_4bit_kb": 18.05,
+        "fit_s": 5.4,
+        "eval": {
+          "n": 120,
+          "g_articulatory": 0.7416,
+          "per": 0.5045,
+          "false_abstain_rate": 0.0,
+          "median_ms_per_clip": 15.87,
+          "mean_ms_per_clip": 16.07,
+          "panphon_phoible_g": 0.7358
+        },
+        "gain_g_over_r0": -0.0235,
+        "en_abstain_drift": 0.0
+      }
+    ],
+    "es_419": [
+      {
+        "rank": 0,
+        "flea_4bit_kb": 0.0,
+        "fit_s": 0.0,
+        "eval": {
+          "n": 120,
+          "g_articulatory": 0.8705,
+          "per": 0.1558,
+          "false_abstain_rate": 0.0,
+          "median_ms_per_clip": 15.75,
+          "mean_ms_per_clip": 16.38,
+          "panphon_phoible_g": 0.8632
+        },
+        "gain_g_over_r0": 0.0,
+        "en_abstain_drift": 0.0
+      },
+      {
+        "rank": 1,
+        "flea_4bit_kb": 13.52,
+        "fit_s": 5.62,
+        "eval": {
+          "n": 120,
+          "g_articulatory": 0.8804,
+          "per": 0.162,
+          "false_abstain_rate": 0.0,
+          "median_ms_per_clip": 15.85,
+          "mean_ms_per_clip": 16.13,
+          "panphon_phoible_g": 0.8743
+        },
+        "gain_g_over_r0": 0.0099,
+        "en_abstain_drift": 0.0
+      },
+      {
+        "rank": 2,
+        "flea_4bit_kb": 18.05,
+        "fit_s": 5.21,
+        "eval": {
+          "n": 120,
+          "g_articulatory": 0.9009,
+          "per": 0.1582,
+          "false_abstain_rate": 0.0,
+          "median_ms_per_clip": 16.57,
+          "mean_ms_per_clip": 16.87,
+          "panphon_phoible_g": 0.8943
+        },
+        "gain_g_over_r0": 0.0304,
+        "en_abstain_drift": 0.0
+      }
+    ]
+  },
+  "nonspeech_80_head_to_head": {
+    "atlas_ears_abstain_count": 74,
+    "atlas_ears_abstain_acc": 0.925,
+    "atlas_ears_nonempty_ctc": 0,
+    "atlas_ears_max_prob_p95": 0.4927,
+    "whisper_nonempty_hallucinations": 80,
+    "whisper_hallucination_rate": 1.0
+  },
+  "elapsed_s": 208.17,
+  "verdicts": {
+    "V3_AE1_mixed_prec_zero_nonspeech_hallucination_vs_whisper": "FLOP",
+    "V3_AE2_mixed_prec_vram_under_40pct_and_speed_ge_5x": "PASS",
+    "V3_AE3_unseen_3lang_20kb_flea_lift_3of3": "FLOP"
+  },
+  "n_pass": 1,
+  "n_total": 3
+}

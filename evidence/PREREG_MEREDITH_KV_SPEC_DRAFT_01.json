@@ -1,0 +1,24 @@
+{
+  "study_id": "PVFT-MEREDITH-KV-SPEC-DRAFT-01",
+  "version": "1.0",
+  "frozen_utc": "2026-12-20T20:47:00Z",
+  "certifies_zero_unknowns": false,
+  "objective": "Close Wall 4's uncached-verifier wall-clock bottleneck with true KV-cached (past_key_values + rollback) speculative verification on Qwen3.5-0.8B -> Qwen3.5-4B, and test the P-51 Mustang Meredith Diffuser Duct: recycling every target-verified/rejected token into an O(1) online Markov suffix table + fitting a tiny 13.5 KB r=2 INT4 Bullion Flea strictly on the cheap 0.8B drafter (zero mutation to frozen 4B verifier -> 100% lossless bit-exact 4B greedy outputs).",
+  "design": {
+    "target_model": "Qwen3.5-4B (frozen FP16, KV-cached with exact rollback)",
+    "draft_model": "Qwen3.5-0.8B (frozen FP16 + optional 13.5 KB r=2 INT4 author Flea, KV-cached)",
+    "prompts": "6 disjoint held-out pre-1925 global author eval passages x 96 generated tokens (576 verified tokens/arm)",
+    "arms": [
+      "naked_4b_kv_baseline",
+      "disk_markov_kv_4b",
+      "qwen0p8b_kv_4b (g in {2,4,6})",
+      "meredith_dynamic_markov_plus_flea0p8b_kv_4b (g in {2,4,6})"
+    ],
+    "seed": 20261220
+  },
+  "gates": {
+    "M1_lossless_bit_exact_match": "100% (6/6 prompts) exact greedy token identity with naked KV-cached Qwen3.5-4B across every speculative arm",
+    "M2_meredith_flea_lifts_acceptance_over_base_drafter": "At matched gamma, Meredith (dynamic Markov + 13.5 KB 0.8B author Flea) strictly increases tokens_per_target_fwd over plain Qwen3.5-0.8B",
+    "M3_real_kv_cached_wallclock_speedup": "Best KV-cached speculative arm achieves real wall-clock tok/s > 1.25x naked KV-cached Qwen3.5-4B on V100"
+  }
+}
