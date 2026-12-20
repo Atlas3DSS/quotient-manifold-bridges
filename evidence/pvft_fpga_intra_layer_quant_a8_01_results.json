@@ -1,0 +1,529 @@
+{
+  "study_id": "PVFT-FPGA-INTRA-LAYER-QUANT-A8-01",
+  "prereg_sha256": "eec4ecbf92e711dfff674c9f8e50f72b5912158b60006674be42cd09ddff28d4",
+  "certifies_zero_unknowns": false,
+  "arm_source_sha256": {
+    "arm_a": "3d12340e57ec14c31e83a4d168e2658fab9028592daa5fdde6c98cb7e69af21b",
+    "arm_b": "ad26a8a500e147add78b51ad410aa7c8adbca426925903c20eb813b66359fd91"
+  },
+  "arm_a_audio_wald_critical_set": {
+    "arm_id": "arm_a_audio_wald_critical_set",
+    "certifies_zero_unknowns": false,
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "n_conformer_blocks": 12,
+    "best_under_40pct_vram": {
+      "config": "baseline_v3_heads_only",
+      "fp32_blocks": [],
+      "fp32_subsampler": false,
+      "fp32_norms_only": false,
+      "fp32_param_frac": 0.00277,
+      "peak_vram_mb": 181.03,
+      "vram_ratio_vs_whisper": 0.3236,
+      "abstain_count": 74,
+      "abstain_rate": 0.925,
+      "nonempty_ctc": 0,
+      "max_prob_p95": 0.4927,
+      "max_prob_max": 0.9361,
+      "en_g": 0.942,
+      "en_per": 0.1206
+    },
+    "all_configs": [
+      {
+        "config": "baseline_v3_heads_only",
+        "fp32_blocks": [],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.00277,
+        "peak_vram_mb": 181.03,
+        "vram_ratio_vs_whisper": 0.3236,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.4927,
+        "max_prob_max": 0.9361
+      },
+      {
+        "config": "subsampler_fp32",
+        "fp32_blocks": [],
+        "fp32_subsampler": true,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.08964,
+        "peak_vram_mb": 185.31,
+        "vram_ratio_vs_whisper": 0.3313,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.5018,
+        "max_prob_max": 0.9359
+      },
+      {
+        "config": "all_fp32_reference",
+        "fp32_blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "fp32_subsampler": true,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 1.0,
+        "peak_vram_mb": 210.87,
+        "vram_ratio_vs_whisper": 0.377,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.4928,
+        "max_prob_max": 0.9367
+      },
+      {
+        "config": "first2_blocks_fp32",
+        "fp32_blocks": [
+          0,
+          1
+        ],
+        "fp32_subsampler": true,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.24136,
+        "peak_vram_mb": 185.31,
+        "vram_ratio_vs_whisper": 0.3313,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.4968,
+        "max_prob_max": 0.9363
+      },
+      {
+        "config": "last2_blocks_fp32",
+        "fp32_blocks": [
+          10,
+          11
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.1545,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.4977,
+        "max_prob_max": 0.9356
+      },
+      {
+        "config": "first1_last1_fp32",
+        "fp32_blocks": [
+          0,
+          11
+        ],
+        "fp32_subsampler": true,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.24136,
+        "peak_vram_mb": 185.31,
+        "vram_ratio_vs_whisper": 0.3313,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.5003,
+        "max_prob_max": 0.9371
+      },
+      {
+        "config": "single_block_00_fp32",
+        "fp32_blocks": [
+          0
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.07863,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.5049,
+        "max_prob_max": 0.9363
+      },
+      {
+        "config": "single_block_01_fp32",
+        "fp32_blocks": [
+          1
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.07863,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.472,
+        "max_prob_max": 0.9335
+      },
+      {
+        "config": "single_block_02_fp32",
+        "fp32_blocks": [
+          2
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.07863,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.5031,
+        "max_prob_max": 0.9312
+      },
+      {
+        "config": "single_block_03_fp32",
+        "fp32_blocks": [
+          3
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.07863,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.4925,
+        "max_prob_max": 0.9369
+      },
+      {
+        "config": "single_block_04_fp32",
+        "fp32_blocks": [
+          4
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.07863,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.4931,
+        "max_prob_max": 0.9356
+      },
+      {
+        "config": "single_block_05_fp32",
+        "fp32_blocks": [
+          5
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.07863,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.5064,
+        "max_prob_max": 0.9345
+      },
+      {
+        "config": "single_block_06_fp32",
+        "fp32_blocks": [
+          6
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.07863,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.4878,
+        "max_prob_max": 0.9341
+      },
+      {
+        "config": "single_block_07_fp32",
+        "fp32_blocks": [
+          7
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.07863,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.514,
+        "max_prob_max": 0.9357
+      },
+      {
+        "config": "single_block_08_fp32",
+        "fp32_blocks": [
+          8
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.07863,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.5132,
+        "max_prob_max": 0.938
+      },
+      {
+        "config": "single_block_09_fp32",
+        "fp32_blocks": [
+          9
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.07863,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.487,
+        "max_prob_max": 0.9376
+      },
+      {
+        "config": "single_block_10_fp32",
+        "fp32_blocks": [
+          10
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.07863,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.495,
+        "max_prob_max": 0.9364
+      },
+      {
+        "config": "single_block_11_fp32",
+        "fp32_blocks": [
+          11
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.07863,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.4999,
+        "max_prob_max": 0.9364
+      },
+      {
+        "config": "greedy_k1",
+        "fp32_blocks": [
+          1
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.07863,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.472,
+        "max_prob_max": 0.9335
+      },
+      {
+        "config": "greedy_k2",
+        "fp32_blocks": [
+          1,
+          9
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.1545,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.4723,
+        "max_prob_max": 0.9319
+      },
+      {
+        "config": "greedy_k3",
+        "fp32_blocks": [
+          1,
+          6,
+          9
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.23036,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.4659,
+        "max_prob_max": 0.9324
+      },
+      {
+        "config": "greedy_k4",
+        "fp32_blocks": [
+          1,
+          3,
+          6,
+          9
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.30622,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.4766,
+        "max_prob_max": 0.9343
+      },
+      {
+        "config": "greedy_k5",
+        "fp32_blocks": [
+          1,
+          3,
+          4,
+          6,
+          9
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.38209,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.4688,
+        "max_prob_max": 0.9342
+      },
+      {
+        "config": "greedy_k6",
+        "fp32_blocks": [
+          1,
+          3,
+          4,
+          6,
+          9,
+          10
+        ],
+        "fp32_subsampler": false,
+        "fp32_norms_only": false,
+        "fp32_param_frac": 0.45795,
+        "peak_vram_mb": 189.11,
+        "vram_ratio_vs_whisper": 0.3381,
+        "abstain_count": 74,
+        "abstain_rate": 0.925,
+        "nonempty_ctc": 0,
+        "max_prob_p95": 0.4718,
+        "max_prob_max": 0.9326
+      }
+    ],
+    "verdict_FQ1": "FLOP",
+    "elapsed_s": 48.93
+  },
+  "arm_b_llm_fpga_intra_layer_quant": {
+    "arm_id": "arm_b_llm_fpga_intra_layer_quant",
+    "certifies_zero_unknowns": false,
+    "gpu": "Tesla V100-PCIE-32GB",
+    "models": {
+      "qwen35_4b": {
+        "model": "Qwen/Qwen3.5-4B",
+        "elapsed_s": 31.21,
+        "bpw_sweep": {
+          "bpw_3.0": {
+            "actual_avg_bpw": 3.0,
+            "base_fp16_nll": 3.48056,
+            "uniform_3bit_nll": 3.56761,
+            "uniform_4bit_nll": null,
+            "fpga_mixed_nll": 3.73501,
+            "fpga_plus_r2_flea_nll": 3.70613,
+            "flea_int4_kb": 52.0,
+            "excess_nll_uniform3": 0.08704,
+            "excess_nll_fpga": 0.25444,
+            "excess_nll_fpga_flea": 0.22556,
+            "fpga_vs_unif3_excess_cut_pct": -192.32,
+            "flea_quant_loss_recovery_pct": 11.35
+          },
+          "bpw_3.5": {
+            "actual_avg_bpw": 3.5,
+            "base_fp16_nll": 3.48056,
+            "uniform_3bit_nll": 3.56761,
+            "uniform_4bit_nll": 3.48776,
+            "fpga_mixed_nll": 3.64004,
+            "fpga_plus_r2_flea_nll": 3.59317,
+            "flea_int4_kb": 52.0,
+            "excess_nll_uniform3": 0.08704,
+            "excess_nll_fpga": 0.15948,
+            "excess_nll_fpga_flea": 0.11261,
+            "fpga_vs_unif3_excess_cut_pct": -83.22,
+            "flea_quant_loss_recovery_pct": 29.39
+          }
+        }
+      },
+      "llama3_3b": {
+        "model": "NousResearch/DeepHermes-3-Llama-3-3B-Preview",
+        "elapsed_s": 16.3,
+        "bpw_sweep": {
+          "bpw_3.0": {
+            "actual_avg_bpw": 3.0,
+            "base_fp16_nll": 3.47232,
+            "uniform_3bit_nll": 3.80331,
+            "uniform_4bit_nll": null,
+            "fpga_mixed_nll": 4.12892,
+            "fpga_plus_r2_flea_nll": 3.77987,
+            "flea_int4_kb": 168.0,
+            "excess_nll_uniform3": 0.33099,
+            "excess_nll_fpga": 0.6566,
+            "excess_nll_fpga_flea": 0.30754,
+            "fpga_vs_unif3_excess_cut_pct": -98.37,
+            "flea_quant_loss_recovery_pct": 53.16
+          },
+          "bpw_3.5": {
+            "actual_avg_bpw": 3.5,
+            "base_fp16_nll": 3.47232,
+            "uniform_3bit_nll": 3.80331,
+            "uniform_4bit_nll": 3.52896,
+            "fpga_mixed_nll": 3.81377,
+            "fpga_plus_r2_flea_nll": 3.68914,
+            "flea_int4_kb": 168.0,
+            "excess_nll_uniform3": 0.33099,
+            "excess_nll_fpga": 0.34145,
+            "excess_nll_fpga_flea": 0.21682,
+            "fpga_vs_unif3_excess_cut_pct": -3.16,
+            "flea_quant_loss_recovery_pct": 36.5
+          }
+        }
+      }
+    },
+    "verdict_FQ2": "FLOP",
+    "verdict_FQ3": "FLOP",
+    "elapsed_s": 47.9
+  },
+  "verdicts": {
+    "FQ1_audio_wald_closes_nonspeech_under_40pct_vram": "FLOP",
+    "FQ2_llm_fpga_intra_layer_beats_uniform_same_bpw": "FLOP",
+    "FQ3_fpga_plus_r2_flea_recovers_fp16": "FLOP"
+  },
+  "n_pass": 0,
+  "n_total": 3
+}

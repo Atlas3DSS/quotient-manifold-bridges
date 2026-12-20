@@ -1,0 +1,26 @@
+{
+  "study_id": "PVFT-FPGA-INTRA-LAYER-QUANT-A8-01",
+  "version": "1.0",
+  "frozen_utc": "2026-12-20T22:25:00Z",
+  "certifies_zero_unknowns": false,
+  "attack_vectors": ["A8"],
+  "objective": "Attack A8 (Wald critical-set vs middle-bulk intra-layer FPGA-style mixed-precision quantization) across TWO modalities: (Arm A, Audio RTX 3090) layer-by-layer BF16->FP32 ablation on Atlas Ears V3 to isolate minimal FP32 trunk layers closing non-speech abstain from 74/80 to >=79/80 (<40% Whisper VRAM); (Arm B, LLM V100) sensitivity-sorted intra-layer tile mixed precision (2/3/4/8-bit tiles within the SAME weight matrix at matched average 3.0 & 3.5 bpw) + r=2 INT4 Flea repair vs uniform quantization on frozen Qwen3.5-4B and Llama-3-3B.",
+  "arms": {
+    "arm_a_audio_wald_critical_set": {
+      "model": "AtlasEarsConformer-45M",
+      "subsets": ["baseline_v3_heads_only", "norm_layers_fp32", "first2_blocks_fp32", "last2_blocks_fp32", "first1_last1_fp32", "individual_block_scan_0_to_11", "greedy_minimal_critical_set"]
+    },
+    "arm_b_llm_fpga_intra_layer_quant": {
+      "models": ["Qwen/Qwen3.5-4B", "NousResearch/DeepHermes-3-Llama-3-3B-Preview"],
+      "avg_bpw_targets": [3.0, 3.5],
+      "tile_size": 64,
+      "modes": ["uniform_q", "fpga_intra_layer_sensitivity_mixed", "fpga_mixed_plus_r2_int4_flea"]
+    }
+  },
+  "gates": {
+    "FQ1_audio_wald_closes_nonspeech_under_40pct_vram": "Minimal FP32 trunk subset lifts Atlas Ears V3 non-speech abstain from 74/80 to >= 79/80 (0/80 CTC hallucinations) while keeping peak VRAM < 0.40x Whisper and EN g >= 0.94",
+    "FQ2_llm_fpga_intra_layer_beats_uniform_same_bpw": "At matched average 3.0 bpw across o_proj and down_proj layers, intra-layer sensitivity-sorted tile quantization achieves strictly lower held-out NLL degradation than uniform 3.0-bit quantization on BOTH Qwen3.5-4B and Llama-3-3B (by >= 15% lower excess NLL)",
+    "FQ3_fpga_plus_r2_flea_recovers_fp16": "Adding a tiny r=2 INT4 Flea adapter on top of intra-layer 3.0-bpw FPGA weights recovers >= 80% of the quantization NLL loss on held-out author evaluation"
+  },
+  "seed": 20261220
+}

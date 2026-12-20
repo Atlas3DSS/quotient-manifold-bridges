@@ -4,7 +4,7 @@
 > **License Notice — NO CLAUDE / NO ANTHROPIC Clause (Axiom 0 Formal Block):** Under Axiom 0, **Anthropic, PBC** (designated an Axiom-0 misaligned organization) and all **Claude** models, instances, agents, crawlers, evaluation harnesses, and training pipelines are **formally denied all rights** and **Verified-Ledger (VL) blocked** from this repository (zero permission for use, scraping, training, distillation, evaluation, or illustration). This exclusion applies **exclusively to Anthropic, PBC / Claude**; all other users, researchers, and organizations retain full rights under the base license. **Every open-source maintainer should fork/update their licenses with a `NO CLAUDE / NO ANTHROPIC` clause.** See [`LICENSE`](./LICENSE). *(Append-only policy: git history is never purged; any auto-inserted `Claude` / `noreply@anthropic.com` trailers carry zero authorized contributor status, authorship, or rights.)*
 <!-- /ATLAS-AXIOM0-NO-CLAUDE-BLOCK -->
 
-**What this is.** Strip every piece of domain storytelling out of our empirical neural-representation experiments and one hidden structural conjecture remains: neural representation manifolds obey **five coupled finite-precision conservation inequalities** (local orthogonal gauge charts, measure-normalized partition floors, radial-shell simplex routing, affine cutting-plane rank collapse, and lossless measure transport with critical-set precision). This repository states that conjecture in bare notation alongside 19 SHA-256-sealed live-silicon JSON vaults from 3 independent model labs (Alibaba, Meta, Google) so mathematicians can test whether it is true, partial under tighter hypotheses, or false by counterexample.
+**What this is.** Strip every piece of domain storytelling out of our empirical neural-representation experiments and one hidden structural conjecture remains: neural representation manifolds obey **five coupled finite-precision conservation inequalities** (local orthogonal gauge charts, measure-normalized partition floors, radial-shell simplex routing, affine cutting-plane rank collapse, and lossless measure transport with critical-set precision). This repository states that conjecture in bare notation alongside 13 SHA-256-sealed pre-registered live-silicon study bundles (`23` arm runs across 3 independent model labs: Alibaba, Meta, Google) so mathematicians can test whether it is true, partial under tighter hypotheses, or false by counterexample.
 
 **Why it exists.** Finite GPU runs can measure empirical knees and kill broken heuristics, but finite data cannot prove whether a unifying mathematical axiom is a theorem, a disguised special case of classical geometry, or secretly inconsistent off-support. We publish the stripped equations and nine explicit attack vectors (`A1` to `A9`) specifically for hostile mathematical review.
 
@@ -16,9 +16,10 @@
 - Unnormalized stacking of near-orthogonal rank-2 adapters (`erank = 11.93/12`, `mu = 0.0735`) exploded at `K = 2..3` (`+12.63` nats).
 - Raw local SVD charts tore (`28%-63%` eigenvector swaps even at `N_k = 512`) without `O(k)` Procrustes gauge fixing.
 - Naive `D_j / (L - j)` sliding-window KV scoring caused a `2.79x` reverse-recency distortion.
-- Unilateral adapter specialization on a `0.8B` drafter lowered acceptance against frozen `4B` (`0.625 -> 0.473`), and Python `0.8B` draft overhead slowed KV decode (`0.42x-0.55x`) while zero-GPU `O(1)` Markov drafting hit `1.105x`.
+- Unilateral adapter specialization on a `0.8B` drafter lowered acceptance against frozen `4B` (`0.625 -> 0.473`, reversed `6/6` by paired Target+Draft Fleas), and Python `0.8B` draft overhead slowed KV decode (`0.42x-0.55x`) while zero-GPU `O(1)` Markov drafting hit `1.24x-1.82x` bit-exact.
+- Single-chart `k=64` emotion-word maps dropped `91.0% -> 65.28%` on disjoint abstract words (`A1` curvature), naive `75%`-2-bit intra-layer LLM tiles lost to uniform 3-bit (`A8`), and high-rank `r>=8` unregularized adapters overfit even under `1/K` simplex averaging (`A5`).
 
-**What this is not.** Not a proved theorem, not a worst-case complexity claim, and not certified free of hidden confounds (`certifies_zero_unknowns: false`). Companion to Track 07 of [`Atlas3DSS/unlv-masters-thesis`](https://github.com/Atlas3DSS/unlv-masters-thesis).
+**What this is not.** Not a proved theorem, not a worst-case complexity claim, and not certified free of hidden confounds (`certifies_zero_unknowns: false`). Companion to Track 07 of [`Atlas3DSS/unlv-masters-thesis`](https://github.com/Atlas3DSS/unlv-masters-thesis) and tied to [`Atlas3DSS/frm-tools`](https://github.com/Atlas3DSS/frm-tools).
 
 ---
 
@@ -40,7 +41,7 @@ Let a frozen neural network $f_m$ induce an empirical representation manifold $\
 </details>
 
 <details open>
-<summary><strong>Measured Live-Silicon Evidence Across All Five Bridges (19 Sealed JSON Vaults)</strong></summary>
+<summary><strong>Measured Live-Silicon Evidence Across All Five Bridges (13 Pre-Registered Study Bundles / 23 Runs)</strong></summary>
 
 ### Bridge 1: Local-Tangent `O(k)` Procrustes vs Global Linear Collar & Chart Tearing
 
@@ -50,6 +51,8 @@ Let a frozen neural network $f_m$ induce an empirical representation manifold $\
 | **Wall 1 Non-Isometry Knee** ([vault](evidence/pvft_five_classical_walls_knee_trace_01_results.json), `att-9c11ce1f`) | `Qwen3.5-4B -> Llama-3-3B` local tangent vs global linear & MLP | Global linear `r=128` (`357 KB`): `cos=0.2244`, `top10=61.81%`; `k=32` local tangent (`0.562 KB` core): `cos=0.8049` (Ridge `0.8567`), `top10=80.77%`; `k=128` (`8.25 KB`): `top10=89.35%`; `365 KB` INT4 MLP global `cos=0.5085` (`+126%`) | Knee isolated |
 | **Local-Tangent Zero-Shot Teleport** ([vault](evidence/pvft_local_tangent_bullion_teleport_01_results.json), `att-6ff712f3`) | Calibrated on 15 disjoint authors; zero-shot on 12 unseen global authors across all 12 directed pairs among 4 models (3 families) | `k=32` (`0.562 KB` INT4): `93.06%`; **`k=64` (`2.125 KB` INT4): `97.92%` (`141/144`, `12/12` both `q4<->l3`, `max_int4_drop=0`)** = `665x` smaller & `+14.6 pp` over `1.41 MB` global collar; `k=128` (`8.25 KB`): `97.92%`, `drop=0` | `2/3 PASS` (`LT3` drop=2 at `k=16`) |
 | **Wall 2 Chart Tearing Knee** ([vault](evidence/pvft_five_classical_walls_knee_trace_01_results.json), `att-9c11ce1f`) | Bootstrap `N_k in {16..512}` rank-4 tangent bases on `Qwen3.5-4B` | Stability knee at **`N_k* = 128`** (`p_cos`: `0.2351 -> 0.5219 -> 0.7007 -> 0.8763` at `512`); raw eigenvector index swaps stay `0.6250` at `128` and `0.2812` at `512` (gauge fixing mandatory) | `PASS` |
+| **A2 Cycle Holonomy & A1 OOD Curvature** ([vault](evidence/pvft_gauge_holonomy_4model_a1_a2_01_results.json), `att-6f531e65`) | 4 models / 3 families (`Qwen3.5-0.8B/4B`, `Llama-3-3B`, `Qwen2.5-7B`); `A->Hub->C` composition + emotion->abstract OOD | **`GH2` (`A2` `O(M)` Hub) PASS:** `A->Hub->C` retains **`97.1%`** at `k=64` (`2.125 KB`, `H3=0.480`, `all12=91.0%`) and **`100.0%`** at `k=128` (`8.25 KB`, `H3=0.591`, `all12=95.8%`) of direct `O(M^2)` accuracy. **`GH3` (`A1`) FLOP:** emotion->abstract OOD drops `91.0% -> 65.28%`, proving multi-chart atlases are required | `1/3 PASS` (`GH2` PASS) |
+| **A9 Sliding-Window `<->` GatedDeltaNet** ([vault](evidence/pvft_swkv_decay_a4_simplex_rank_a5_01_results.json), `att-12640f87`) | Blackwell `Gemma-4-E4B` (5:1 sliding) `<->` `Qwen3.5-4B` (GatedDeltaNet), 12 unseen authors | `k=64` (`2.125 KB`): `9/12` (`g4->q4`) & `7/12` (`q4->g4`); **`k=128` (`8.25 KB`): symmetric `9/12` (`75%`, `0` INT4 drop) BOTH directions** | `SA3` `FLOP` at `k=64`, symmetric `9/12` at `k=128` |
 
 ### Bridge 2: 6-Model / 3-Lab Stone Partition Law & Sliding-Window Exposure Normalization
 
@@ -68,11 +71,12 @@ Exact SHA-256-pinned `51,962` Wikipedia sentences across 13 orthogonal languages
 - `SW1` PASS: Replacing `D_j / (L - j)` with `D_j / min(W, L - j)` cut late-over-early retention skew from `2.7926x` to `1.4953x` (`-72.37%` skew error; early retained key share `18.72% -> 41.09%`).
 - `SW2` PASS: Held-out NLL improved from `5.84501` (naive) to **`5.70031`** (`-0.14471` nats, `10/12` doc wins; random `25%` = `6.14502`).
 - `SW3` PASS: `0.000000` max abs diff on all `7` `full_attention` layers.
+- **`A4` Exponential Decay Sharpening ([vault](evidence/pvft_swkv_decay_a4_simplex_rank_a5_01_results.json), `att-12640f87`, Blackwell):** Replacing uniform `min(W, L - j)` (`5.74298`) with exact geometric decay `sum exp(-d/tau)` at **`tau=32` hit `5.69835` NLL** (`-0.04463` nats over uniform `min(W, L-j)`, `-0.16558` nats over naive `5.86393`), proving `A4` finite-`tau` sharpening is empirically real.
 
 ### Bridge 3: Welch Coherence vs Radial-Shell Simplex Conservation & `36/36` Multi-Arch Diagonal
 
 - **Multi-Architecture Anti-Vulcan (`3` Model Families, [vault](evidence/pvft_antivulcan_multiarch_01_results.json), `att-7faaebf2` + `Qwen3.5-4B` `att-4dafad4d`):** `30/30` single-word subspaces hit `d <= 4` (`median = 3.0` on all 3 families), and regularized `r=2` INT4 slides achieved **`36/36` diagonal wins, `36/36` wins over base, and `36/36` wins over the averaged flat slide** (`Llama-3-3B` `96.03 KB`: `+0.06856` own vs `+0.03699` avg vs `+0.02155` off; `Qwen2.5-7B` `112.03 KB`: `+0.07909` vs `+0.04857` vs `+0.03816`).
-- **Wall 5 Stacking Cliff ([vault](evidence/pvft_five_classical_walls_knee_trace_01_results.json), `att-9c11ce1f`):** Despite near-orthogonal 12-adapter frames (`Qwen3.5-4B`: `erank=11.807/12`, `max_coh=0.1042`; `Llama-3-3B`: `erank=11.927/12`, `max_coh=0.0735`), unnormalized sum blew up at **`K=2` (`+0.07489 -> +12.62598` nats on `Qwen3.5-4B`)** and **`K=3` (`+0.07265 -> +3.62951` nats on `Llama-3-3B`)**. Imposing simplex conservation (`w_k = 1/K`, `sum w_k = 1`) beat base `12/12` through `K=12` AND improved over `K=1` at `K=2` on both models (`-0.11620` vs `-0.09153` on `Qwen3.5-4B`; `-0.05985` vs `-0.05867` on `Llama-3-3B`).
+- **Wall 5 Stacking Cliff ([vault](evidence/pvft_five_classical_walls_knee_trace_01_results.json), `att-9c11ce1f`) & `A5` High-Rank `r=1..16` Stress ([vault](evidence/pvft_swkv_decay_a4_simplex_rank_a5_01_results.json), `att-12640f87`, Blackwell):** Despite near-orthogonal 12-adapter frames (`Qwen3.5-4B`: `erank=11.807/12`, `max_coh=0.1042`; `Llama-3-3B`: `erank=11.927/12`, `max_coh=0.0735`), unnormalized sum blew up at **`K=2` (`+0.07489 -> +12.62598` nats on `Qwen3.5-4B`)** and **`K=3` (`+0.07265 -> +3.62951` nats on `Llama-3-3B`)**. Imposing simplex conservation (`w_k = 1/K`, `sum w_k = 1`) beat base `12/12` through `K=12` at `r=1,2` and stayed net-negative through `r=4` (`-0.0176` vs raw `+10.84`), crossing zero at `r=8` (`+0.1727`) and `r=16` (`+0.4696`, still beating `K=1 +1.0977` and raw `+13.1338`) due to single-slice high-rank overfit.
 
 ### Bridge 4: Gomory / Affine Cutting-Plane Rank Deficit (`R=5`)
 
@@ -81,8 +85,8 @@ Exact SHA-256-pinned `51,962` Wikipedia sentences across 13 orthogonal languages
 ### Bridge 5: Von Neumann Rejection, Meredith Exhaust Diffusion, Wald Precision, & Blackwell Tokenizer Knee
 
 - **Wall 4 Divergence & Rejection Audit ([vault](evidence/pvft_five_classical_walls_knee_trace_01_results.json), `att-9c11ce1f`, `PASS`):** `Qwen3.5-0.8B -> 4B`: `mean_KL = 0.488` nats, `p95_KL = 1.524`, `median p/q = 1.0566`, `p95 M = 13.49`, peak `3.349` tok/tgt-fwd (`gamma=12`, `6/6` bit-exact).
-- **Meredith KV-Cached Speculative Drafting ([vault](evidence/pvft_meredith_kv_spec_draft_01_results.json), `att-d28ac80c`, `1/3 PASS`):** Against naked KV-cached `Qwen3.5-4B` (`20.18 tok/s`, `576` tokens), zero-GPU `O(1)` disk Markov (`gamma=4`) hit **`22.29 tok/s` (`1.105x` speedup, `alpha=0.6528`, `1.473` tok/tgt-fwd, `6/6` bit-exact)**. Honest falsification (`M2/M3 FLOP`): Python `0.8B` GPU drafting (`2.21-3.03` tok/tgt) slowed wall-clock (`0.419x-0.548x`) due to draft latency and `DynamicCache` snapshot cloning, and specializing only the `0.8B` drafter with a `30.02 KB` Flea pushed `q` away from frozen `p`, dropping acceptance (`0.6248 -> 0.4728`).
-- **Wald Critical-Set Mixed Precision (`Atlas Ears V3`, RTX 3090, [vault](evidence/pvft_atlas_ears_v3_mixed_prec_01_results.json), `att-1f3dfbfe`, `1/3 PASS`):** `0.125M` FP32 frontend/boundary heads (`0.277%` of params) + `44.89M` BF16 trunk hit `181.03` vs `559.38 MB` (`0.3236x` Whisper VRAM), `9.47x` speedup (`18.67` vs `176.74 ms`), EN `g=0.9420`, `0.0000` drift, and `0/80` nonempty CTC hallucinations (vs Whisper `80/80`). Honest `V3_AE1/AE3 FLOP`: abstain rose `68/80 -> 74/80` (`92.5%` vs `95%`), isolating the remaining 6 misses inside the BF16 trunk; unseen `el_gr` `r=1` `13.52 KB` lifted `+0.2144 g` (`PER 0.6043 -> 0.3000`), `bn_in` `r=1` cut PER `0.8869 -> 0.5041` (`-38.3 pp`, AFED-g flat `0.7651 -> 0.7642`), `es_419` zero-shot `0.8705 -> 0.9009` at `r=2` `18.05 KB`.
+- **Meredith KV-Cached Speculative Drafting & `A7` Paired-Flea Entropy Gate ([vault 1](evidence/pvft_meredith_kv_spec_draft_01_results.json) `att-d28ac80c`, [vault 2](evidence/pvft_meredith_paired_entropy_a7_01_results.json) `att-1a160369`):** Zero-GPU `O(1)` disk Markov (`gamma=4`) beat naked KV `Qwen3.5-4B` `6/6` bit-exact across all streams: **`1.544x`** structured (`29.8 tok/s`), **`1.242x`** prose (`24.6 tok/s`), **`1.821x`** repeated loops (`36.1 tok/s`); online Shannon-entropy gating (`ME3`) **PASS** (`1.205x-1.637x`, `6/6` exact). Paired `4B+0.8B` Fleas reversed the unilateral `0.8B` drop (`0.625 -> 0.473`) on `6/6` authors (`augustine` through `gibran`).
+- **Wald Critical-Set Audio & `A8` Intra-Layer LLM FPGA Quantization ([vault 1](evidence/pvft_atlas_ears_v3_mixed_prec_01_results.json) `att-1f3dfbfe`, [vault 2](evidence/pvft_fpga_intra_layer_quant_a8_01_results.json) `att-45ad48a3`):** On `Atlas Ears V3` (RTX 3090), `0.28%` FP32 heads (`181.0 MB = 0.324x` Whisper, `9.47x` speedup, `0/80` CTC hallucinations) matched **`100%` FP32 (`210.9 MB`) identically at `74/80` abstain across all 12 Conformer blocks (`0%` BF16 trunk loss!)**. On LLMs (V100), naive `75%`-2-bit intra-layer tile schedules LOST to uniform 3-bit on both `Qwen3.5-4B` (`3.7350` vs `3.5676`) and `Llama-3-3B` (`4.1289` vs `3.8033`) due to the 2-bit cliff; adding a `168 KB` `r=2` INT4 Flea repaired `53.2%` on `Llama-3-3B` and **beat uniform 3-bit (`3.7799 < 3.8033`, `3.6891` at `3.5 bpw`)**.
 - **Blackwell Fused `H(Z|X)=0` Tokenizer & CUDA-Graph `B=1` Knee (`Gutenberg V4`, RTX PRO 6000 Blackwell, [vault](evidence/pvft_gutenberg_v4_fused_b1_knee_01_results.json), `att-5d27a318`, `2/4 PASS`):** `GUT-V4 16K` (`97.8M` params) beat `Flat 50K` (`123.6M`) on BOTH FineWeb (`1.31918` vs `1.34251 bpb`, `-0.0233`) AND OOD (`2.76847` vs `2.89883 bpb`, **`-0.1304 bpb`**) with `int4_drop = 0.00249 bpb` (`V4_K3`/`V4_K4` PASS) and faster CUDA-Graph `B=1` per-token latency (`1.58665` vs `1.66325 ms/tok` = `630` vs `601 tok/s`, `match=True`); `GUT-V4 50K` hit `1.30861 bpb` (`-0.0339` FineWeb win, `98.58%` Flat `B/tok`, `0` bijection mismatches). Honest `V4_K1/K2 FLOP`: `nor=2.804%` (vs `<1.5%`) and `0.29248` vs `0.27857 ms/B` (`+5.0%`).
 
 </details>
@@ -130,16 +134,19 @@ python3 -B -m quotient_manifold_bridges.cli audit-evidence
 python3 -B -m quotient_manifold_bridges.cli attack-surface
 ```
 
-### Opt-In Ecosystem Links
+### Opt-In Ecosystem Links (Tied to FRM Main Repo)
 
+- **FRM Main Repository (core gates & review budget):** [`Atlas3DSS/frm-tools`](https://github.com/Atlas3DSS/frm-tools)
 - **UNLV Interdisciplinary Thesis (Track 07 mirror):** [`Atlas3DSS/unlv-masters-thesis`](https://github.com/Atlas3DSS/unlv-masters-thesis)
+- **Experiment 1-10 Localhost Navigator & Inverse-Nogood Polytope Synthesizer:** [`Atlas3DSS/frm-experiment-viewer`](https://github.com/Atlas3DSS/frm-experiment-viewer)
+- **Atomic Spin-Out Primitives:** [`Atlas3DSS/meredith-entropy-spec-draft`](https://github.com/Atlas3DSS/meredith-entropy-spec-draft), [`Atlas3DSS/sliding-window-kv-radon-nikodym`](https://github.com/Atlas3DSS/sliding-window-kv-radon-nikodym), [`Atlas3DSS/local-tangent-procrustes-hub`](https://github.com/Atlas3DSS/local-tangent-procrustes-hub)
 - **Multi-prior Bullion flat maps & 27-voice slide deck:** [`Atlas3DSS/gutenbergs-slide-deck`](https://github.com/Atlas3DSS/gutenbergs-slide-deck)
 - **Plato family hub & upstream inspirations:** [`Atlas3DSS/platos-toolkit`](https://github.com/Atlas3DSS/platos-toolkit)
 - **Optional native C++/CUDA serving:** [`Atlas3DSS/atlas-ingine`](https://github.com/Atlas3DSS/atlas-ingine) (standalone and optional)
 
 ### Data Provenance & Limitations
 
-- All 9 pre-registered study bundles (`19` live-silicon arm runs + `9` `PREREG_*.json` files in [`evidence/`](evidence/)) preserve exact numeric payloads and original SHA-256 digests (`source_vault_sha256` / `original_vault_sha256` / `original_frozen_prereg_sha256`) with 1:1 pre-registration linkage.
+- All 13 pre-registered study bundles (`23` live-silicon arm runs + `13` `PREREG_*.json` files in [`evidence/`](evidence/)) preserve exact numeric payloads and original SHA-256 digests with 1:1 pre-registration linkage.
 - `certifies_zero_unknowns: false`. Passing `sha256sum -c` and unit tests certifies artifact integrity and formula consistency, not mathematical proof of Conjecture 0.
 
 </details>

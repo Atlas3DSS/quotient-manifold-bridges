@@ -135,14 +135,14 @@ class TestFiveClassicalBridges(unittest.TestCase):
 class TestBundledLiveSiliconVaultsAndHygiene(unittest.TestCase):
     """Verify bundled 19 live-silicon JSON vaults, CLI, attack surface, and hygiene."""
 
-    def test_all_9_study_bundles_present_and_key_numbers_match(self) -> None:
-        """Confirm all 9 preregistrations and 9 study bundles (19 arm runs) match."""
+    def test_all_13_study_bundles_present_and_key_numbers_match(self) -> None:
+        """Confirm all 13 preregistrations and 13 study bundles (23 arm runs) match."""
         prereg_files = sorted(EVIDENCE.glob("PREREG_*.json"))
         result_files = [
             p for p in sorted(EVIDENCE.glob("*.json")) if not p.name.startswith("PREREG_")
         ]
-        self.assertEqual(len(prereg_files), 9)
-        self.assertEqual(len(result_files), 9)
+        self.assertEqual(len(prereg_files), 13)
+        self.assertEqual(len(result_files), 13)
         summary = load_evidence_summary(EVIDENCE)
         self.assertFalse(summary["certifies_zero_unknowns"])
 
@@ -189,6 +189,14 @@ class TestBundledLiveSiliconVaultsAndHygiene(unittest.TestCase):
                 large_nfuzz.add(d["l1_summary"]["median_n_fuzz_leaf"])
         self.assertEqual(small_nfuzz, {12.5})
         self.assertEqual(large_nfuzz, {25.0})
+
+        # Verify 4 Attack-Surface Closure Wave study bundles
+        self.assertEqual(summary["vaults"]["gauge_holonomy_a1_a2"]["verdicts"]["GH2_cycle_holonomy_flat_vs_curved"], "PASS")
+        self.assertEqual(summary["vaults"]["meredith_paired_entropy_a7"]["verdicts"]["ME3_online_entropy_gate_prevents_high_entropy_slowdown"], "PASS")
+        sa = summary["vaults"]["swkv_decay_a4_simplex_a5_a9"]
+        self.assertLess(sa["tau_32_nll"], sa["uniform_minW_nll"])
+        self.assertEqual(sa["g4_q4_k128_int4_wins"], 9)
+        self.assertEqual(sa["q4_g4_k128_int4_wins"], 9)
 
     def test_attack_surface_and_cli(self) -> None:
         """Confirm 9 attack vectors exist and CLI subcommands exit cleanly."""

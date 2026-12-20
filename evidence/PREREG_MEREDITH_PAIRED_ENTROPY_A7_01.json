@@ -1,0 +1,18 @@
+{
+  "study_id": "PVFT-MEREDITH-PAIRED-ENTROPY-A7-01",
+  "version": "1.0",
+  "frozen_utc": "2026-12-20T22:25:00Z",
+  "certifies_zero_unknowns": false,
+  "attack_vectors": ["A7"],
+  "objective": "Attack A7 (exact entropy cutoff H* for zero-GPU O(1) disk Markov drafting) AND fix the M2 unilateral-shift failure from PVFT-MEREDITH-KV-SPEC-DRAFT-01 by evaluating PAIRED Target+Draft r=2 INT4 Fleas (Qwen3.5-4B + Qwen3.5-0.8B) alongside an online conditional-entropy gate across three stream entropy regimes (low-entropy structured/repetitive, medium-entropy literary prose, high-entropy pseudorandom hex/novel sequences).",
+  "models": {
+    "target": "Qwen/Qwen3.5-4B",
+    "draft": "Qwen/Qwen3.5-0.8B"
+  },
+  "gates": {
+    "ME1_paired_target_draft_flea_lifts_alpha": "When BOTH target 4B and draft 0.8B carry paired r=2 INT4 Fleas for the same author, drafter-to-target acceptance alpha strictly exceeds unilateral draft-only Flea (reversing the M2 TV(p,q) penalty) with 6/6 bit-exact match",
+    "ME2_entropy_cutoff_separates_speedup_from_slowdown": "Zero-GPU O(1) disk Markov (gamma=4) achieves speedup > 1.0x on low-entropy streams, drops <= 1.0x on high-entropy pseudorandom streams (honestly confirming A7), and exposes a clean monotonic alpha-vs-entropy curve",
+    "ME3_online_entropy_gate_prevents_high_entropy_slowdown": "Online conditional-entropy gating (disabling gamma when running H > H*) retains >= 95% of low-entropy speedup while cutting high-entropy overhead to <= 3% vs naked KV 4B (6/6 exact match)"
+  },
+  "seed": 20261220
+}

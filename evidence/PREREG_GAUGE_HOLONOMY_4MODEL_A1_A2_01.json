@@ -1,0 +1,21 @@
+{
+  "study_id": "PVFT-GAUGE-HOLONOMY-4MODEL-A1-A2-01",
+  "version": "1.0",
+  "frozen_utc": "2026-12-20T22:35:00Z",
+  "certifies_zero_unknowns": false,
+  "attack_vectors": ["A1", "A2"],
+  "objective": "Attack A1 (out-of-neighborhood local curvature: fit O(k) chart strictly on 5 emotional words, test zero-shot on 5 disjoint abstract words on unseen authors) and A2 (exact 3-model & 4-model cycle holonomy ||Q_cycle - I_k||_F / sqrt(k) + O(M) hub composition vs O(M^2) direct edges) across 4 models spanning 3 independent families (Qwen3.5-0.8B, Qwen3.5-4B, Meta Llama-3-3B, Qwen2.5-7B).",
+  "models": [
+    {"key": "qwen35_0p8b", "model_id": "Qwen/Qwen3.5-0.8B", "arch": "hybrid_gated_deltanet"},
+    {"key": "qwen35_4b", "model_id": "Qwen/Qwen3.5-4B", "arch": "hybrid_gated_deltanet"},
+    {"key": "llama3_3b", "model_id": "NousResearch/DeepHermes-3-Llama-3-3B-Preview", "arch": "dense_gqa"},
+    {"key": "qwen25_7b", "model_id": "Qwen/Qwen2.5-7B-Instruct", "arch": "dense_gqa"}
+  ],
+  "k_grid": [16, 32, 64, 128],
+  "gates": {
+    "GH1_all12_direct_2kb_bridge": "At k=64 (2.125 KB INT4 core), mean zero-shot 12-author accuracy across all 12 directed pairs >= 90% with 0 INT4 drop",
+    "GH2_cycle_holonomy_flat_vs_curved": "Measure exact normalized 3-cycle and 4-cycle holonomy H = ||Q_cycle - I_k||_F / sqrt(k); PASS if O(M) hub composition (A->hub->C) retains >= 90% of direct edge (A->C) accuracy across all non-hub pairs (FLOP honestly certifies curved bundle requiring direct edges)",
+    "GH3_out_of_neighborhood_curvature_retention": "Train O(k) core strictly on 5 emotional anchor words (joy,sorrow,fear,pain,love) and test zero-shot on 5 disjoint physical/abstract words (truth,time,mind,light,nature) on 12 unseen authors; PASS if mean accuracy >= 75% (FLOP exposes local curvature wall A1)"
+  },
+  "seed": 20261220
+}

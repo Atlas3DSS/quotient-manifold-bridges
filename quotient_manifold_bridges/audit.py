@@ -127,4 +127,44 @@ def load_evidence_summary(evidence_dir: pathlib.Path) -> Dict[str, Any]:
             "nonempty_ctc": ea["nonspeech_80_head_to_head"]["atlas_ears_nonempty_ctc"],
         }
 
+    gh_path = evidence_dir / "pvft_gauge_holonomy_4model_a1_a2_01_results.json"
+    if gh_path.exists():
+        gh = json.loads(gh_path.read_text(encoding="utf-8"))
+        summary["vaults"]["gauge_holonomy_a1_a2"] = {
+            "n_pass": gh["n_pass"],
+            "n_total": gh["n_total"],
+            "verdicts": gh["verdicts"],
+        }
+
+    fq_path = evidence_dir / "pvft_fpga_intra_layer_quant_a8_01_results.json"
+    if fq_path.exists():
+        fq = json.loads(fq_path.read_text(encoding="utf-8"))
+        summary["vaults"]["fpga_intra_layer_quant_a8"] = {
+            "n_pass": fq["n_pass"],
+            "n_total": fq["n_total"],
+            "verdicts": fq["verdicts"],
+        }
+
+    me_path = evidence_dir / "pvft_meredith_paired_entropy_a7_01_results.json"
+    if me_path.exists():
+        me = json.loads(me_path.read_text(encoding="utf-8"))
+        summary["vaults"]["meredith_paired_entropy_a7"] = {
+            "n_pass": me["n_pass"],
+            "n_total": me["n_total"],
+            "verdicts": me["verdicts"],
+        }
+
+    sa_path = evidence_dir / "pvft_swkv_decay_a4_simplex_rank_a5_01_results.json"
+    if sa_path.exists():
+        sa = json.loads(sa_path.read_text(encoding="utf-8"))
+        summary["vaults"]["swkv_decay_a4_simplex_a5_a9"] = {
+            "n_pass": sa["n_pass"],
+            "n_total": sa["n_total"],
+            "tau_32_nll": sa["part_a_swkv_exponential_decay_a4"]["mean_nll_by_arm"]["tau_32"],
+            "uniform_minW_nll": sa["part_a_swkv_exponential_decay_a4"]["mean_nll_by_arm"]["uniform_minW_inf"],
+            "g4_q4_k128_int4_wins": sa["part_c_gemma4_sliding_to_qwen35_bridge_a9"]["128"]["gemma4_to_qwen35"]["int4_wins"],
+            "q4_g4_k128_int4_wins": sa["part_c_gemma4_sliding_to_qwen35_bridge_a9"]["128"]["qwen35_to_gemma4"]["int4_wins"],
+            "verdicts": sa["verdicts"],
+        }
+
     return summary

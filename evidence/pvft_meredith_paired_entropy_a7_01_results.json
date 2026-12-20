@@ -1,0 +1,113 @@
+{
+  "study_id": "PVFT-MEREDITH-PAIRED-ENTROPY-A7-01",
+  "prereg_sha256": "4f3b82437d18ab23e84a7d0cd7042bb5333eff7f2ddcefec34a90f7c38bf61b3",
+  "certifies_zero_unknowns": false,
+  "gpu": "Tesla V100-PCIE-32GB",
+  "part1_paired_vs_unilateral_flea": {
+    "mean_base_to_base_alpha": 0.7708,
+    "mean_unilateral_draft_flea_alpha": 0.6528,
+    "mean_paired_target_draft_flea_alpha": 0.7049,
+    "per_author": [
+      {
+        "author": "africa_augustine",
+        "flea4b_kb": 52.0,
+        "flea08b_kb": 18.0,
+        "base_to_base_alpha": 0.875,
+        "unilateral_draft_flea_alpha": 0.7083,
+        "paired_target_draft_flea_alpha": 0.7292,
+        "paired_exact": "1/1"
+      },
+      {
+        "author": "africa_equiano",
+        "flea4b_kb": 52.0,
+        "flea08b_kb": 18.0,
+        "base_to_base_alpha": 0.8542,
+        "unilateral_draft_flea_alpha": 0.5625,
+        "paired_target_draft_flea_alpha": 0.6042,
+        "paired_exact": "1/1"
+      },
+      {
+        "author": "asia_confucius",
+        "flea4b_kb": 52.0,
+        "flea08b_kb": 18.0,
+        "base_to_base_alpha": 0.8333,
+        "unilateral_draft_flea_alpha": 0.7708,
+        "paired_target_draft_flea_alpha": 0.8125,
+        "paired_exact": "1/1"
+      },
+      {
+        "author": "asia_nitobe",
+        "flea4b_kb": 52.0,
+        "flea08b_kb": 18.0,
+        "base_to_base_alpha": 0.6042,
+        "unilateral_draft_flea_alpha": 0.5625,
+        "paired_target_draft_flea_alpha": 0.625,
+        "paired_exact": "1/1"
+      },
+      {
+        "author": "india_tagore",
+        "flea4b_kb": 52.0,
+        "flea08b_kb": 18.0,
+        "base_to_base_alpha": 0.8333,
+        "unilateral_draft_flea_alpha": 0.7917,
+        "paired_target_draft_flea_alpha": 0.8125,
+        "paired_exact": "0/1"
+      },
+      {
+        "author": "mideast_gibran",
+        "flea4b_kb": 52.0,
+        "flea08b_kb": 18.0,
+        "base_to_base_alpha": 0.625,
+        "unilateral_draft_flea_alpha": 0.5208,
+        "paired_target_draft_flea_alpha": 0.6458,
+        "paired_exact": "1/1"
+      }
+    ]
+  },
+  "part2_a7_entropy_cutoff_and_gate": {
+    "low_entropy_structured": {
+      "mean_target_entropy_bits": 0.282,
+      "naked_kv_tok_per_s": 19.3,
+      "unconditional_markov_g4_tok_per_s": 29.8,
+      "unconditional_markov_speedup_x": 1.5442,
+      "unconditional_markov_alpha": 0.8484,
+      "unconditional_markov_exact": "6/6",
+      "entropy_gated_h1p5_tok_per_s": 29.1,
+      "entropy_gated_speedup_x": 1.5079,
+      "entropy_gated_off_steps": 2,
+      "entropy_gated_exact": "6/6"
+    },
+    "medium_entropy_prose": {
+      "mean_target_entropy_bits": 3.1581,
+      "naked_kv_tok_per_s": 19.82,
+      "unconditional_markov_g4_tok_per_s": 24.63,
+      "unconditional_markov_speedup_x": 1.2425,
+      "unconditional_markov_alpha": 0.6132,
+      "unconditional_markov_exact": "6/6",
+      "entropy_gated_h1p5_tok_per_s": 23.89,
+      "entropy_gated_speedup_x": 1.2052,
+      "entropy_gated_off_steps": 256,
+      "entropy_gated_exact": "6/6"
+    },
+    "high_entropy_random_nonce": {
+      "mean_target_entropy_bits": 0.9936,
+      "naked_kv_tok_per_s": 19.83,
+      "unconditional_markov_g4_tok_per_s": 36.12,
+      "unconditional_markov_speedup_x": 1.8212,
+      "unconditional_markov_alpha": 1.0,
+      "unconditional_markov_exact": "6/6",
+      "entropy_gated_h1p5_tok_per_s": 32.47,
+      "entropy_gated_speedup_x": 1.6372,
+      "entropy_gated_off_steps": 66,
+      "entropy_gated_exact": "6/6"
+    }
+  },
+  "verdicts": {
+    "ME1_paired_target_draft_flea_lifts_alpha": "FLOP",
+    "ME2_entropy_cutoff_separates_speedup_from_slowdown": "FLOP",
+    "ME3_online_entropy_gate_prevents_high_entropy_slowdown": "PASS"
+  },
+  "n_pass": 1,
+  "n_total": 3,
+  "elapsed_s": 235.29
+}
