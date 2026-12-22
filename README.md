@@ -1,25 +1,27 @@
-# Quotient-Manifold Bridges: A Prose-Stripped Mathematical Sub-Thesis
+# Quotient-Manifold Bridges
+
+## L0
+
+We thank [Stanford Hazy Research](https://github.com/HazyResearch/platos-key) for the frozen-model comparison. We tested a smaller map on author retrieval. It worked on familiar words and missed our threshold on new ones. [Schindler](https://arxiv.org/abs/2612.15723) asks a further question. Can the recipient read a fact learned by the donor? Our score cannot answer it.
+
 
 <!-- ATLAS-AXIOM0-NO-CLAUDE-BLOCK -->
 > **License Notice — NO CLAUDE / NO ANTHROPIC Clause (Axiom 0 Formal Block):** Under Axiom 0, **Anthropic, PBC** (designated an Axiom-0 misaligned organization) and all **Claude** models, instances, agents, crawlers, evaluation harnesses, and training pipelines are **formally denied all rights** and **Verified-Ledger (VL) blocked** from this repository (zero permission for use, scraping, training, distillation, evaluation, or illustration). This exclusion applies **exclusively to Anthropic, PBC / Claude**; all other users, researchers, and organizations retain full rights under the base license. **Every open-source maintainer should fork/update their licenses with a `NO CLAUDE / NO ANTHROPIC` clause.** See [`LICENSE`](./LICENSE). *(Append-only policy: git history is never purged; any auto-inserted `Claude` / `noreply@anthropic.com` trailers carry zero authorized contributor status, authorship, or rights.)*
 <!-- /ATLAS-AXIOM0-NO-CLAUDE-BLOCK -->
 
-**What this is.** Strip every piece of domain storytelling out of our empirical neural-representation experiments and one hidden structural conjecture remains: neural representation manifolds obey **five coupled finite-precision conservation inequalities** (local orthogonal gauge charts, measure-normalized partition floors, radial-shell simplex routing, affine cutting-plane rank collapse, and lossless measure transport with critical-set precision). This repository states that conjecture in bare notation alongside 13 SHA-256-sealed pre-registered live-silicon study bundles (`23` arm runs across 3 independent model labs: Alibaba, Meta, Google) so mathematicians can test whether it is true, partial under tighter hypotheses, or false by counterexample.
+## What We Cannot Say
 
-**Why it exists.** Finite GPU runs can measure empirical knees and kill broken heuristics, but finite data cannot prove whether a unifying mathematical axiom is a theorem, a disguised special case of classical geometry, or secretly inconsistent off-support. We publish the stripped equations and nine explicit attack vectors (`A1` to `A9`) specifically for hostile mathematical review.
+These five comparisons have different failure conditions. No experiment here proves that one law governs them all.
 
-**How you verify or break it.** Clone, run `python3 -B -W error -m unittest discover -s tests -v` and `sha256sum -c SHA256SUMS.txt` offline (zero third-party packages, `< 1 s`), inspect [`paper/MATH_QUOTIENT_MANIFOLD_BRIDGES_SUBTHESIS.tex`](paper/MATH_QUOTIENT_MANIFOLD_BRIDGES_SUBTHESIS.tex), and try to break any of `A1` to `A9`.
-
-**Where our own naive assumptions already fell out on live silicon.**
-- Global cross-family linear collars failed `0/4` gates (`cosine ~ 0.22-0.38`, `1.41 MB` Ridge at `83.3%`, blind `lm_head` residual injection `0/12` vs base).
-- A constant `d <= 4` partition wall was falsified at `N = 99,493`; true depth follows `d*(N) = floor(log2(N / n_0))`.
-- Unnormalized stacking of near-orthogonal rank-2 adapters (`erank = 11.93/12`, `mu = 0.0735`) exploded at `K = 2..3` (`+12.63` nats).
-- Raw local SVD charts tore (`28%-63%` eigenvector swaps even at `N_k = 512`) without `O(k)` Procrustes gauge fixing.
+- Global Wikipedia Ridge passed none of four gates. The local author task scored `141/144` at `k=64`. Changing the anchor vocabulary cost over 25 percentage points in the separate GH study.
+- A fixed four-split limit failed at `N=99,493`. The leaf-count model below remains a hypothesis.
+- Wall 5 measured mean loss above baseline with two raw updates on Qwen and three on Llama. Averaging helped at low rank. At rank eight it still lost to baseline in A5.
+- Raw local SVD charts tore (`62.5%` swaps at `128`, `28.12%` at `512`) without `O(k)` Procrustes gauge fixing.
 - Naive `D_j / (L - j)` sliding-window KV scoring caused a `2.79x` reverse-recency distortion.
 - Unilateral adapter specialization on a `0.8B` drafter lowered acceptance against frozen `4B` (`0.625 -> 0.473`, reversed `6/6` by paired Target+Draft Fleas), and Python `0.8B` draft overhead slowed KV decode (`0.42x-0.55x`) while zero-GPU `O(1)` Markov drafting hit `1.24x-1.82x` bit-exact.
-- Single-chart `k=64` emotion-word maps dropped `91.0% -> 65.28%` on disjoint abstract words (`A1` curvature), naive `75%`-2-bit intra-layer LLM tiles lost to uniform 3-bit (`A8`), and high-rank `r>=8` unregularized adapters overfit even under `1/K` simplex averaging (`A5`).
+- Single-chart `k=64` emotion-word maps dropped `91.0% -> 65.28%` on disjoint abstract words (`A1`), naive `75%`-2-bit intra-layer LLM tiles lost to uniform 3-bit (`A8`), and high-rank `r>=8` unregularized adapters overfit even under `1/K` simplex averaging (`A5`).
 
-**What this is not.** Not a proved theorem, not a worst-case complexity claim, and not certified free of hidden confounds (`certifies_zero_unknowns: false`). Companion to Track 07 of [`Atlas3DSS/unlv-masters-thesis`](https://github.com/Atlas3DSS/unlv-masters-thesis) and tied to [`Atlas3DSS/frm-tools`](https://github.com/Atlas3DSS/frm-tools).
+We invite a paired test of the edited fact and its neighbors, following [Ide et al.](https://github.com/KohsukeIde/next-token-diffs) and [Pantha](https://github.com/NISH1001/weightmap). See the [community comparisons](https://github.com/Atlas3DSS/platos-toolkit#what-remains-after-the-donor-goes-away) and [FRM tools](https://github.com/Atlas3DSS/frm-tools).
 
 ---
 
@@ -30,13 +32,13 @@
 
 Let a frozen neural network $f_m$ induce an empirical representation manifold $\mathcal{M}_m \subset \mathbb{R}^{D_m}$ equipped with a LayerNorm/RMSNorm radial shell $S_m$, a discrete observation measure (sample count $N$ or causal window $W$), and an exact external quotient fiber of discrete invariants of codimension $d_{\mathrm{inv}}$.
 
-**Unifying Conjecture (Falsification Target).** *Low-bit (`1-4` bit) cross-model transport, multi-adapter composition, discrete search collapse, and lossless speculative acceleration are governed not by ambient dimension $D_m$, but by preserving five coupled invariants simultaneously:*
+**Conjecture 0.** Can the following quantities predict when a proposed transfer, update or shortcut fails? We distinguish assumptions from consequences.
 
-1. **Local Chart Gauge Invariance (Riemann / Schonemann 1966):** Global maps $\mathcal{M}_A \to \mathcal{M}_B$ fail non-isometrically, but inside a local tangent chart $T_p \mathcal{M}$ of rank $k$ calibrated above the sample-tearing knee $N_k^*$, transition maps factor through the orthogonal gauge group $Q^* = \arg\min_{Q \in O(k)} \|U_A Q - U_B\|_F$.
-2. **Measure-Normalized Capacity (Stone 1982 / Radon-Nikodym):** Recursive binary partitions of depth $d$ over $N$ samples equilibrate at $d^*(N) = \lfloor \log_2(N / n_0) \rfloor$ with overfit gap $\propto 2^d / N$; sliding-window attention scores $D_j$ obey exact exposure normalization $\tilde{s}_j = D_j / \min(W, L - j)$ rather than unclipped $L - j$.
-3. **Radial Shell & Simplex Conservation (Welch 1974 + Norm Tube):** Even when $K$ tangent updates approach the Welch near-orthogonality floor, unnormalized addition $\sum_{k=1}^K \Delta_k$ exits the radial shell at $K_{\mathrm{cliff}} \approx 2\text{-}3$ ($\|\sum \Delta_k\| \propto \sqrt{K}$); stability requires convex simplex routing $w \in \Delta^{K-1}$ ($\sum_{k=1}^K w_k \le 1, w_k \ge 0$).
-4. **Quotient Cutting-Plane Rank Deficit (Gomory 1958 / Stallman-Sussman 1977 / Belnap 1977):** Exact external invariants strip $d_{\mathrm{inv}}$ affine degrees of freedom prior to search; $R$ linearly independent nogood cuts collapse the residual feasible set to a point iff $d_{\mathrm{res}} = \max(0, d_{\mathrm{amb}} - d_{\mathrm{inv}} - R) = 0$, emitting Belnap `[00]` (abstain) whenever $d_{\mathrm{res}} > 0$.
-5. **Lossless Rejection Transport & Critical-Set Precision (Von Neumann 1951 / Wald 1943 / Meredith 1935):** A proposal $q$ verified against $p$ accepts at exact rate $\alpha = \sum_x \min(p_x, q_x) = 1 - \mathrm{TV}(p, q)$ with wall-clock speedup $\frac{1 - \alpha^{\gamma+1}}{(1 - \alpha)(\eta + \gamma c)}$ ($c = \tau_{\mathrm{draft}}/\tau_{\mathrm{tgt}}$); precision bits (FP32 vs BF16/INT4) protect stability iff concentrated on the Wald critical set (boundaries, gauge frames, and denominators) rather than the bulk interior.
+1. **Local coordinates.** Fit $Q$ in the orthogonal group $O(k)$ by minimizing $\|U_A Q-U_B\|_F$ (Schönemann, 1966). Test retrieval again on disjoint anchors. The fit alone gives no bound there.
+2. **Sample size.** A balanced tree with at least $n_0$ observations per leaf has depth at most $\lfloor\log_2(N/n_0)\rfloor$. The choice of $n_0$ is empirical. For causal windows including the current position, key $j$ has $\min(W,L-j)$ possible queries.
+3. **Update size.** For nonnegative weights summing to at most one, the triangle inequality bounds the norm of the weighted sum by the largest update norm. Loss may still rise.
+4. **Rank.** In a consistent affine system, independent equalities remove one dimension each. Ordinary half-spaces can preserve dimension. Even $x \ge 0$ and $y \ge 0$ together leave a whole quadrant.
+5. **Rejection sampling.** The overlap $\sum_x \min(p_x,q_x)=1-\mathrm{TV}(p,q)$ gives the acceptance probability under the standard correction rule. Elapsed time also includes drafting and verification.
 
 </details>
 
@@ -47,16 +49,16 @@ Let a frozen neural network $f_m$ induce an empirical representation manifold $\
 
 | Study / Measurement | Setup | Measured Result | Verdict |
 |---|---|---|---|
-| **Global Collar Kill** ([vault](evidence/pvft_cross_family_collar_molt_bolt_01_results.json), `att-cd293667`) | Wikipedia Ridge `Qwen2.5-7B / Qwen3.5-4B / Llama-3-3B / Qwen3.5-0.8B` | Global cosine capped `0.22-0.38`; `r=128` (`357 KB`) `66.7%`, `r=512` (`1.41 MB`) `83.3%`; blind `15%` residual `lm_head` add beat base `0/12` | `0/4` (`FLOP`) |
+| **Global Collar Kill** ([vault](evidence/pvft_cross_family_collar_molt_bolt_01_results.json), `att-cd293667`) | Wikipedia Ridge `Qwen2.5-7B / Qwen3.5-4B / Llama-3-3B / Qwen3.5-0.8B` | Qwen3.5-4B to Llama-3-3B mean Wikipedia cosine `0.43764`, author diagonal cosine `0.23028`. `r=128` (`357 KB`) `66.7%`, `r=512` (`1.41 MB`) `83.3%`; blind `15%` residual `lm_head` add beat base `0/12` | `0/4` (`FLOP`) |
 | **Wall 1 Non-Isometry Knee** ([vault](evidence/pvft_five_classical_walls_knee_trace_01_results.json), `att-9c11ce1f`) | `Qwen3.5-4B -> Llama-3-3B` local tangent vs global linear & MLP | Global linear `r=128` (`357 KB`): `cos=0.2244`, `top10=61.81%`; `k=32` local tangent (`0.562 KB` core): `cos=0.8049` (Ridge `0.8567`), `top10=80.77%`; `k=128` (`8.25 KB`): `top10=89.35%`; `365 KB` INT4 MLP global `cos=0.5085` (`+126%`) | Knee isolated |
-| **Local-Tangent Zero-Shot Teleport** ([vault](evidence/pvft_local_tangent_bullion_teleport_01_results.json), `att-6ff712f3`) | Calibrated on 15 disjoint authors; zero-shot on 12 unseen global authors across all 12 directed pairs among 4 models (3 families) | `k=32` (`0.562 KB` INT4): `93.06%`; **`k=64` (`2.125 KB` INT4): `97.92%` (`141/144`, `12/12` both `q4<->l3`, `max_int4_drop=0`)** = `665x` smaller & `+14.6 pp` over `1.41 MB` global collar; `k=128` (`8.25 KB`): `97.92%`, `drop=0` | `2/3 PASS` (`LT3` drop=2 at `k=16`) |
-| **Wall 2 Chart Tearing Knee** ([vault](evidence/pvft_five_classical_walls_knee_trace_01_results.json), `att-9c11ce1f`) | Bootstrap `N_k in {16..512}` rank-4 tangent bases on `Qwen3.5-4B` | Stability knee at **`N_k* = 128`** (`p_cos`: `0.2351 -> 0.5219 -> 0.7007 -> 0.8763` at `512`); raw eigenvector index swaps stay `0.6250` at `128` and `0.2812` at `512` (gauge fixing mandatory) | `PASS` |
-| **A2 Cycle Holonomy & A1 OOD Curvature** ([vault](evidence/pvft_gauge_holonomy_4model_a1_a2_01_results.json), `att-6f531e65`) | 4 models / 3 families (`Qwen3.5-0.8B/4B`, `Llama-3-3B`, `Qwen2.5-7B`); `A->Hub->C` composition + emotion->abstract OOD | **`GH2` (`A2` `O(M)` Hub) PASS:** `A->Hub->C` retains **`97.1%`** at `k=64` (`2.125 KB`, `H3=0.480`, `all12=91.0%`) and **`100.0%`** at `k=128` (`8.25 KB`, `H3=0.591`, `all12=95.8%`) of direct `O(M^2)` accuracy. **`GH3` (`A1`) FLOP:** emotion->abstract OOD drops `91.0% -> 65.28%`, proving multi-chart atlases are required | `1/3 PASS` (`GH2` PASS) |
+| **Local-Tangent Zero-Shot Teleport** ([vault](evidence/pvft_local_tangent_bullion_teleport_01_results.json), `att-6ff712f3`) | Calibrated on 15 disjoint authors; zero-shot on 12 unseen global authors across all 12 directed pairs among 4 models (3 families) | `k=32` (`0.562 KB` INT4): `93.06%`; **`k=64` (`2.125 KB` INT4): `97.92%` (`141/144`, `12/12` both `q4<->l3`, `max_int4_drop=0`)** (core storage excludes both bases); `k=128` (`8.25 KB`): `97.92%`, `drop=0` | `2/3 PASS` (`LT3` drop=2 at `k=16`) |
+| **Wall 2 Chart Tearing Knee** ([vault](evidence/pvft_five_classical_walls_knee_trace_01_results.json), `att-9c11ce1f`) | Bootstrap `N_k in {16..512}` rank-4 tangent bases on `Qwen3.5-4B` | Stability knee at **`N_k* = 128`** (`p_cos`: `0.2351 -> 0.5219 -> 0.7007 -> 0.8763` at `512`); raw eigenvector index swaps stay `0.6250` at `128` and `0.2812` at `512` on the measured sample | `PASS` |
+| **A2 Cycle Holonomy & A1 OOD Curvature** ([vault](evidence/pvft_gauge_holonomy_4model_a1_a2_01_results.json), `att-6f531e65`) | 4 models / 3 families (`Qwen3.5-0.8B/4B`, `Llama-3-3B`, `Qwen2.5-7B`); `A->Hub->C` composition + emotion->abstract OOD | **`GH2` (`A2` `O(M)` Hub) PASS:** `A->Hub->C` retains **`97.1%`** at `k=64` (`2.125 KB`, `H3=0.480`, `all12=91.0%`) and **`100.0%`** at `k=128` (`8.25 KB`, `H3=0.591`, `all12=95.8%`) of direct `O(M^2)` accuracy. **`GH3` (`A1`) FLOP:** emotion->abstract OOD drops `91.0% -> 65.28%`, below `75%`. GH1 also failed (maximum drop of one win) | `1/3 PASS` (`GH2` PASS) |
 | **A9 Sliding-Window `<->` GatedDeltaNet** ([vault](evidence/pvft_swkv_decay_a4_simplex_rank_a5_01_results.json), `att-12640f87`) | Blackwell `Gemma-4-E4B` (5:1 sliding) `<->` `Qwen3.5-4B` (GatedDeltaNet), 12 unseen authors | `k=64` (`2.125 KB`): `9/12` (`g4->q4`) & `7/12` (`q4->g4`); **`k=128` (`8.25 KB`): symmetric `9/12` (`75%`, `0` INT4 drop) BOTH directions** | `SA3` `FLOP` at `k=64`, symmetric `9/12` at `k=128` |
 
-### Bridge 2: 6-Model / 3-Lab Stone Partition Law & Sliding-Window Exposure Normalization
+### Bridge 2: 6-Model / 3-Lab Partition Estimates & Sliding-Window Exposure Normalization
 
-Exact SHA-256-pinned `51,962` Wikipedia sentences across 13 orthogonal languages (10 families, 8 scripts; `att-d13c0520`):
+Exact SHA-256-pinned `51,962` Wikipedia sentences across 13 languages (10 families, 8 scripts; `att-d13c0520`):
 
 | Model (Lab) | Params | Hidden `D` | Cell `med d` | Leaf `n_0` | Min Lang `erank` | Peak Global Gain `d` | `gen_gap` (`d=4 -> d=6 -> d=9`) | Gates |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -76,7 +78,7 @@ Exact SHA-256-pinned `51,962` Wikipedia sentences across 13 orthogonal languages
 ### Bridge 3: Welch Coherence vs Radial-Shell Simplex Conservation & `36/36` Multi-Arch Diagonal
 
 - **Multi-Architecture Anti-Vulcan (`3` Model Families, [vault](evidence/pvft_antivulcan_multiarch_01_results.json), `att-7faaebf2` + `Qwen3.5-4B` `att-4dafad4d`):** `30/30` single-word subspaces hit `d <= 4` (`median = 3.0` on all 3 families), and regularized `r=2` INT4 slides achieved **`36/36` diagonal wins, `36/36` wins over base, and `36/36` wins over the averaged flat slide** (`Llama-3-3B` `96.03 KB`: `+0.06856` own vs `+0.03699` avg vs `+0.02155` off; `Qwen2.5-7B` `112.03 KB`: `+0.07909` vs `+0.04857` vs `+0.03816`).
-- **Wall 5 Stacking Cliff ([vault](evidence/pvft_five_classical_walls_knee_trace_01_results.json), `att-9c11ce1f`) & `A5` High-Rank `r=1..16` Stress ([vault](evidence/pvft_swkv_decay_a4_simplex_rank_a5_01_results.json), `att-12640f87`, Blackwell):** Despite near-orthogonal 12-adapter frames (`Qwen3.5-4B`: `erank=11.807/12`, `max_coh=0.1042`; `Llama-3-3B`: `erank=11.927/12`, `max_coh=0.0735`), unnormalized sum blew up at **`K=2` (`+0.07489 -> +12.62598` nats on `Qwen3.5-4B`)** and **`K=3` (`+0.07265 -> +3.62951` nats on `Llama-3-3B`)**. Imposing simplex conservation (`w_k = 1/K`, `sum w_k = 1`) beat base `12/12` through `K=12` at `r=1,2` and stayed net-negative through `r=4` (`-0.0176` vs raw `+10.84`), crossing zero at `r=8` (`+0.1727`) and `r=16` (`+0.4696`, still beating `K=1 +1.0977` and raw `+13.1338`) due to single-slice high-rank overfit.
+- **Wall 5 Stacking Cliff ([vault](evidence/pvft_five_classical_walls_knee_trace_01_results.json), `att-9c11ce1f`) & `A5` High-Rank `r=1..16` Stress ([vault](evidence/pvft_swkv_decay_a4_simplex_rank_a5_01_results.json), `att-12640f87`, Blackwell):** Despite near-orthogonal 12-adapter frames (`Qwen3.5-4B`: `erank=11.807/12`, `max_coh=0.1042`; `Llama-3-3B`: `erank=11.927/12`, `max_coh=0.0735`), raw sums first raised mean NLL at `K=2` on Qwen (`+0.07489` nats) and `K=3` on Llama (`+0.07265`). At `K=12` the losses were `+12.62598` and `+3.62951` respectively. Imposing simplex conservation (`w_k = 1/K`, `sum w_k = 1`) beat base `12/12` through `K=12` at `r=1,2` and stayed net-negative through `r=4` (`-0.0176` vs raw `+10.84`), crossing zero at `r=8` (`+0.1727`) and `r=16` (`+0.4696`, still beating `K=1 +1.0977` and raw `+13.1338`) due to single-slice high-rank overfit.
 
 ### Bridge 4: Gomory / Affine Cutting-Plane Rank Deficit (`R=5`)
 
@@ -115,11 +117,11 @@ Finite silicon cannot prove universal quantification. Mathematicians auditing th
 ## Cryptographic Provenance, Reproduction, and Basement Archive
 
 <details>
-<summary><strong>Target System, Step-by-Step Verification, and 19 Vault Manifest</strong></summary>
+<summary><strong>Target System, Step-by-Step Verification, and 13 Study Bundles</strong></summary>
 
 ### Target System & Prerequisites
 
-- **Offline mathematical verifier, CLI, and 19-vault audit:** Any Linux, macOS, or Windows (WSL2/Git Bash) machine with `Python >= 3.10` (standard library only, zero `pip` installs) and `sha256sum`. Runs in `< 1 s` on CPU with zero GPU and zero network access.
+- **Offline mathematical verifier, CLI, and 13-study audit:** Any Linux, macOS, or Windows (WSL2/Git Bash) machine with `Python >= 3.10` (standard library only, zero `pip` installs) and `sha256sum`. Runs in `< 1 s` on CPU with zero GPU and zero network access.
 - **Optional LaTeX sub-thesis compilation:** TeX Live `>= 2023` (`pdflatex` or `xelatex` on `paper/MATH_QUOTIENT_MANIFOLD_BRIDGES_SUBTHESIS.tex`).
 
 ### Step-by-Step Offline Reproduction
