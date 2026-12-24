@@ -1,6 +1,7 @@
 {
   "study_id": "PVFT-MULTISCALE-13LANG-FUZZ-UNIVERSALITY-01",
-  "prereg_sha256": "f6a280b446f8e3b8c1cd30f9c549ab26184bf52f642f9d370c5319d33f8c1d7d",
+  "prereg_sha256": "f3419454f9c8de5507c5c2b275238cb16835d1afb0c5fd631714af753b617d68",
+  "original_frozen_prereg_sha256": "f6a280b446f8e3b8c1cd30f9c549ab26184bf52f642f9d370c5319d33f8c1d7d",
   "certifies_zero_unknowns": false,
   "n_arms": 6,
   "arm_source_sha256": {

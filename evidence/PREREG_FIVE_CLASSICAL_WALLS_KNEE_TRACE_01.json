@@ -3,7 +3,7 @@
   "version": "1.0",
   "frozen_utc": "2026-12-20T20:34:00Z",
   "certifies_zero_unknowns": false,
-  "objective": "Trace the empirical failure/operating knees across all 5 classical mathematical boundary walls on live silicon (Quincy V100s) so triggers, knobs, and dials are pinned to measured phase transitions rather than assumptions.",
+  "objective": "Trace the empirical failure/operating knees across all 5 classical mathematical boundary walls on live silicon (Tesla V100-PCIE-32GB GPUs) so triggers, knobs, and dials are pinned to measured phase transitions rather than assumptions.",
   "walls": {
     "W1_collar_nonisometry_knee": {
       "question": "Can per-subspace local tangent Procrustes collars or 2-layer non-linear bottleneck collars beat the global linear collar ceiling (cos=0.38, r=128 auth=66.7%) at <= 512 KB INT4 between Qwen3.5-4B and Meta Llama-3-3B?",
@@ -52,5 +52,5 @@
   },
   "seed": 20261220,
   "original_frozen_prereg_sha256": "ce51433eb47904cfa6dc668ce14880b1af100bae3bd2f073e1967035c0767e51",
-  "sanitization_note": "Renamed internal working slug to classical boundary terminology for public release; all gates and knobs identical."
+  "sanitization_note": "Renamed internal working slug to classical boundary terminology and removed internal hostname for public release; all gates and knobs identical."
 }

@@ -2,7 +2,9 @@
 
 from .bridges import (
     ATTACK_SURFACE,
+    MAX_ACTIVE_INTERVENTION_PARAMS_B,
     cutting_plane_rank_deficit,
+    enforce_active_intervention_policy,
     exact_rational_rank,
     meredith_wallclock_ratio,
     procrustes_orthogonal_2d,
@@ -18,7 +20,9 @@ from .bridges import (
 
 __all__ = [
     "ATTACK_SURFACE",
+    "MAX_ACTIVE_INTERVENTION_PARAMS_B",
     "cutting_plane_rank_deficit",
+    "enforce_active_intervention_policy",
     "exact_rational_rank",
     "meredith_wallclock_ratio",
     "procrustes_orthogonal_2d",

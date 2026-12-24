@@ -12,6 +12,38 @@ import math
 from typing import Dict, List, Sequence, Tuple
 
 
+MAX_ACTIVE_INTERVENTION_PARAMS_B: float = 4.0
+
+
+def enforce_active_intervention_policy(
+    params_b: float,
+    toggle_off_max_abs_diff: float | None = None,
+    max_active_params_b: float = MAX_ACTIVE_INTERVENTION_PARAMS_B,
+) -> Dict[str, object]:
+    """Fail closed on >4B active interventions or missing Toggle-OFF=0.0 parity."""
+    if params_b <= 0.0:
+        raise ValueError("params_b must be strictly positive.")
+    if params_b > max_active_params_b:
+        raise ValueError(
+            f"Active intervention blocked: {params_b}B exceeds <= {max_active_params_b}B cap."
+        )
+    if toggle_off_max_abs_diff is None:
+        raise ValueError(
+            "Active intervention blocked: Toggle-OFF=0.0 parity verification is required."
+        )
+    if float(toggle_off_max_abs_diff) != 0.0:
+        raise ValueError(
+            f"Active intervention blocked: Toggle-OFF max_abs_diff={toggle_off_max_abs_diff} != 0.0."
+        )
+    return {
+        "allowed": True,
+        "params_b": float(params_b),
+        "max_active_params_b": float(max_active_params_b),
+        "toggle_off_max_abs_diff": 0.0,
+        "certifies_zero_unknowns": False,
+    }
+
+
 ATTACK_SURFACE: List[Dict[str, str]] = [
     {
         "id": "A1",

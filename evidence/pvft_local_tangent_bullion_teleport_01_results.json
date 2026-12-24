@@ -1,6 +1,7 @@
 {
   "study_id": "PVFT-LOCAL-TANGENT-BULLION-TELEPORT-01",
-  "prereg_sha256": "a6fabebb60d8cf8e00fe3b1618c5005e4256277e223c0e923be20bf75e003cd3",
+  "prereg_sha256": "9ecaeeab1d0558afc041e9f3622cff0cc9fb3f59eb967d58adc623715e33b7f9",
+  "original_frozen_prereg_sha256": "a6fabebb60d8cf8e00fe3b1618c5005e4256277e223c0e923be20bf75e003cd3",
   "certifies_zero_unknowns": false,
   "gpu": "Tesla V100-PCIE-32GB",
   "elapsed_s": 199.41,

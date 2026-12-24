@@ -1,7 +1,16 @@
 {
   "study_id": "PVFT-ANTIVULCAN-MULTIARCH-01",
-  "prereg_sha256": "a25f2cb2b2b045e16b64ea14ad4363eec965ecc910e455d1b90c618d1b050537",
+  "prereg_sha256": "c8c11d6d5527d21a20411896717ea8b9412ba10908b5d0c737e10d5dd678f7c5",
+  "original_frozen_prereg_sha256": "a25f2cb2b2b045e16b64ea14ad4363eec965ecc910e455d1b90c618d1b050537",
   "certifies_zero_unknowns": false,
+  "active_intervention_policy": {
+    "max_active_params_b": 4.0,
+    "toggle_off_required_for_active_interventions": true,
+    "archived_exceeds_4b_arms": [
+      "qwen25_7b"
+    ],
+    "toggle_off_parity_note": "Historical archive replay; Toggle-OFF=0.0 parity was not separately logged in this pre-policy run and is required fail-closed for all active <=4B interventions."
+  },
   "n_arms": 2,
   "arm_source_sha256": {
     "llama3_3b": "3fe2611b25829672d516ac486e09c028ec910936598637e495c715fd468cc19b",
@@ -797,6 +806,10 @@
       "n_total": 4
     },
     "qwen25_7b": {
+      "policy_status": "archived_pre_4b_cap_historical_only",
+      "active_deployment_claim": false,
+      "toggle_off_parity_status": "unverified_archived_exceeds_4b_cap",
+      "policy_note": "Archived pre-<=4B-cap historical replication record (7.6B) preserved without deletion; non-compliant with active <=4B intervention cap and carries no active Toggle-OFF=0.0 deployment claim.",
       "study_id": "PVFT-FOUR-SPLIT-FUZZ-HORIZON-01",
       "certifies_zero_unknowns": false,
       "gpu": "Tesla V100-PCIE-32GB",

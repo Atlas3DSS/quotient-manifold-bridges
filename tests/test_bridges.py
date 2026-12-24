@@ -14,6 +14,7 @@ import unittest
 from quotient_manifold_bridges import (
     ATTACK_SURFACE,
     cutting_plane_rank_deficit,
+    enforce_active_intervention_policy,
     exact_rational_rank,
     meredith_wallclock_ratio,
     procrustes_orthogonal_2d,
@@ -205,6 +206,36 @@ class TestBundledLiveSiliconVaultsAndHygiene(unittest.TestCase):
         with contextlib.redirect_stdout(buf):
             self.assertEqual(cli_main(["verify-bridges"]), 0)
             self.assertEqual(cli_main(["attack-surface"]), 0)
+
+    def test_active_intervention_policy_and_quarantine(self) -> None:
+        """Confirm <=4B Toggle-OFF=0.0 fail-closed guard and 7.6B archive tag."""
+        ok = enforce_active_intervention_policy(
+            params_b=4.0, toggle_off_max_abs_diff=0.0
+        )
+        self.assertTrue(ok["allowed"])
+        self.assertFalse(ok["certifies_zero_unknowns"])
+        with self.assertRaises(ValueError):
+            enforce_active_intervention_policy(
+                params_b=7.6, toggle_off_max_abs_diff=0.0
+            )
+        with self.assertRaises(ValueError):
+            enforce_active_intervention_policy(
+                params_b=3.0, toggle_off_max_abs_diff=None
+            )
+        with self.assertRaises(ValueError):
+            enforce_active_intervention_policy(
+                params_b=3.0, toggle_off_max_abs_diff=1e-5
+            )
+        av = json.loads(
+            (EVIDENCE / "pvft_antivulcan_multiarch_01_results.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual(
+            av["arms"]["qwen25_7b"]["policy_status"],
+            "archived_pre_4b_cap_historical_only",
+        )
+        self.assertFalse(av["arms"]["qwen25_7b"]["active_deployment_claim"])
 
     def test_strict_public_hygiene_and_pep257(self) -> None:
         """Confirm zero local paths, zero internal slugs, and full docstrings."""

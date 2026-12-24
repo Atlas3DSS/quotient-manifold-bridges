@@ -1,6 +1,6 @@
 {
   "study_id": "PVFT-FIVE-CLASSICAL-WALLS-KNEE-TRACE-01",
-  "prereg_sha256": "e027f140a90a4bedbd6ae7e3805a63fdae647925a9babb8416d70053db6332b6",
+  "prereg_sha256": "dde2e7f88011160ef6977e164ce069096f2789b16220da2ba060af0eee54b490",
   "original_frozen_prereg_sha256": "ce51433eb47904cfa6dc668ce14880b1af100bae3bd2f073e1967035c0767e51",
   "certifies_zero_unknowns": false,
   "n_walls": 5,
