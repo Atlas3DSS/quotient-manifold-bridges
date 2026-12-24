@@ -1,0 +1,86 @@
+{
+  "schema": "atlas_phase2_substrate_decomposition/v1",
+  "repo": "quotient-manifold-bridges",
+  "phase": "t1_to_t2",
+  "status": "ALREADY_MINIMAL_ATOMIC",
+  "certifies_zero_unknowns": false,
+  "t1_commit_sha": "3c483ed",
+  "runtime_neural_tier_t3": {
+    "present_in_repo_code": false,
+    "toggle_off_max_abs_diff": 0.0,
+    "notes": "Zero neural runtime weights or ML dependencies (dependencies=[] in pyproject.toml). enforce_active_intervention_policy enforces the <=4B cap and Toggle-OFF=0.0 parity fail-closed at T0_VL_EXACT."
+  },
+  "atomic_floor_evidence": {
+    "third_party_dependencies": 0,
+    "py_files": 5,
+    "raw_loc": 997,
+    "stripped_loc": 454,
+    "t0_exact_dup_funcs": 0,
+    "t1_alpha_dup_funcs": 0,
+    "verify_bridges_rss_kib": 19200,
+    "verify_bridges_wall_s": 0.03,
+    "audit_evidence_rss_kib": 19200,
+    "audit_evidence_wall_s": 0.04,
+    "unittest_passed": 9,
+    "unittest_wall_s": 0.08,
+    "rationale": "All 5 Python modules use pure Python standard library (fractions.Fraction, math, hashlib, json, argparse) with zero duplicated functions and interpreter-floor RSS (~18.75 MiB). Any rewrite to C99 would add compilation complexity with no meaningful savings on 0.03 s CLI workloads."
+  },
+  "pushdowns_executed": [],
+  "modules": {
+    "quotient_manifold_bridges/__init__.py": {
+      "tier": "T0_VL_EXACT",
+      "substrate": "Pure Python stdlib re-export table",
+      "functions": {}
+    },
+    "quotient_manifold_bridges/bridges.py": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "Zero-dependency pure Python stdlib (fractions.Fraction exact rational rank + math closed-form inequalities)",
+      "functions": {
+        "enforce_active_intervention_policy": "T0_VL_EXACT",
+        "procrustes_orthogonal_2d": "T2_LOW_LEVEL_KERNEL",
+        "stone_partition_horizon": "T2_LOW_LEVEL_KERNEL",
+        "sliding_window_exposure_bias": "T2_LOW_LEVEL_KERNEL",
+        "welch_coherence_floor": "T2_LOW_LEVEL_KERNEL",
+        "unnormalized_orthogonal_norm_growth": "T2_LOW_LEVEL_KERNEL",
+        "simplex_superposition_norm_bound": "T2_LOW_LEVEL_KERNEL",
+        "cutting_plane_rank_deficit": "T0_VL_EXACT",
+        "exact_rational_rank": "T0_VL_EXACT",
+        "von_neumann_acceptance_rate": "T2_LOW_LEVEL_KERNEL",
+        "von_neumann_expected_tokens": "T2_LOW_LEVEL_KERNEL",
+        "meredith_wallclock_ratio": "T2_LOW_LEVEL_KERNEL",
+        "wald_critical_set_ratio": "T2_LOW_LEVEL_KERNEL"
+      }
+    },
+    "quotient_manifold_bridges/audit.py": {
+      "tier": "T0_VL_EXACT",
+      "substrate": "Pure Python stdlib SHA-256 verifier and offline JSON vault reader",
+      "functions": {
+        "sha256_file": "T0_VL_EXACT",
+        "verify_sha256sums": "T0_VL_EXACT",
+        "load_evidence_summary": "T0_VL_EXACT"
+      }
+    },
+    "quotient_manifold_bridges/cli.py": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "Pure Python stdlib argparse CLI",
+      "functions": {
+        "main": "T2_LOW_LEVEL_KERNEL"
+      }
+    },
+    "tests/test_bridges.py": {
+      "tier": "T0_VL_EXACT",
+      "substrate": "Pure Python stdlib deterministic unittest verifier",
+      "functions": {
+        "TestFiveClassicalBridges.test_bridge1_procrustes_exact_recovery_and_nonisometry_break": "T0_VL_EXACT",
+        "TestFiveClassicalBridges.test_bridge2_stone_partition_and_sliding_window_radon_nikodym": "T0_VL_EXACT",
+        "TestFiveClassicalBridges.test_bridge3_welch_floor_and_simplex_conservation": "T0_VL_EXACT",
+        "TestFiveClassicalBridges.test_bridge4_cutting_plane_rank_deficit_and_rational_rank": "T0_VL_EXACT",
+        "TestFiveClassicalBridges.test_bridge5_von_neumann_meredith_and_wald_critical_set": "T0_VL_EXACT",
+        "TestBundledLiveSiliconVaultsAndHygiene.test_all_13_study_bundles_present_and_key_numbers_match": "T0_VL_EXACT",
+        "TestBundledLiveSiliconVaultsAndHygiene.test_attack_surface_and_cli": "T0_VL_EXACT",
+        "TestBundledLiveSiliconVaultsAndHygiene.test_active_intervention_policy_and_quarantine": "T0_VL_EXACT",
+        "TestBundledLiveSiliconVaultsAndHygiene.test_strict_public_hygiene_and_pep257": "T0_VL_EXACT"
+      }
+    }
+  }
+}
